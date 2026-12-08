@@ -82,10 +82,9 @@
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
-      if (window.location.pathname === '/' && window.location.hash) {
-        history.replaceState(null, '', window.location.pathname);
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
       }
-      window.scrollTo(0, 0);
     </script>
   </head>
   <body>

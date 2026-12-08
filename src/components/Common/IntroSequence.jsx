@@ -11,7 +11,18 @@ const BOOT_LOGS = [
 ]
 
 export default function IntroSequence({ onComplete }) {
-  const [phase, setPhase] = useState('charging') // 'charging' -> 'unveiling' -> 'done'
+  const shouldSkipInitially = () => {
+    if (typeof window === 'undefined') return false
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true
+    if (window.location.hash) return true
+    try {
+      return sessionStorage.getItem('km_intro_seen') === '1'
+    } catch {
+      return false
+    }
+  }
+
+  const [phase, setPhase] = useState(() => (shouldSkipInitially() ? 'done' : 'charging')) // 'charging' -> 'unveiling' -> 'done'
   const [chargeProgress, setChargeProgress] = useState(0)
   const [logIndex, setLogIndex] = useState(0)
   const timersRef = useRef([])
@@ -23,10 +34,10 @@ export default function IntroSequence({ onComplete }) {
     if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
   }
 
-  // Smooth high-precision charge counter (0 -> 100% over 2.2s)
+  // Smooth high-precision charge counter (0 -> 100% over 1.3s)
   const startCounter = useCallback(() => {
     const startTime = performance.now()
-    const duration = 2200
+    const duration = 1300
 
     const update = (now) => {
       const elapsed = now - startTime
@@ -47,8 +58,9 @@ export default function IntroSequence({ onComplete }) {
         const tEnd = setTimeout(() => {
           setPhase('done')
           document.body.classList.remove('intro-active')
+          try { sessionStorage.setItem('km_intro_seen', '1') } catch {}
           onComplete?.()
-        }, 850)
+        }, 650)
         timersRef.current.push(tEnd)
       }
     }
@@ -59,10 +71,26 @@ export default function IntroSequence({ onComplete }) {
     clearAllTimers()
     setPhase('done')
     document.body.classList.remove('intro-active')
+    try { sessionStorage.setItem('km_intro_seen', '1') } catch {}
     onComplete?.()
   }, [onComplete])
 
   useEffect(() => {
+    const onReplay = () => {
+      clearAllTimers()
+      setChargeProgress(0)
+      setLogIndex(0)
+      setPhase('charging')
+      document.body.classList.add('intro-active')
+      startCounter()
+    }
+    window.addEventListener('km:replay-intro', onReplay)
+
+    if (phase === 'done') {
+      document.body.classList.remove('intro-active')
+      return () => window.removeEventListener('km:replay-intro', onReplay)
+    }
+
     document.body.classList.add('intro-active')
     startCounter()
 
@@ -75,8 +103,9 @@ export default function IntroSequence({ onComplete }) {
       clearAllTimers()
       document.body.classList.remove('intro-active')
       window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('km:replay-intro', onReplay)
     }
-  }, [startCounter, skipIntro])
+  }, [phase, startCounter, skipIntro])
 
   if (phase === 'done') return null
 

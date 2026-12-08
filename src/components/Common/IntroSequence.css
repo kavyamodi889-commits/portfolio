@@ -91,7 +91,7 @@ body.intro-active {
   letter-spacing: -0.01em;
   color: #c41c2c;
   display: block;
-  text-shadow: 0 0 80px rgba(229, 29, 46, 0.6);
+  text-shadow: 0 0 80px rgba(124, 58, 237, 0.6);
   background: linear-gradient(180deg, #d82335 0%, #aa1422 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -120,7 +120,7 @@ body.intro-active {
   width: 650px;
   height: 650px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 29, 46, 0.25) 0%, rgba(255, 59, 48, 0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.25) 0%, rgba(139, 92, 246, 0.08) 45%, transparent 70%);
   filter: blur(70px);
   animation: introGlowPulse 3s ease-in-out infinite alternate;
 }
@@ -176,10 +176,10 @@ body.intro-active {
     from var(--ring-deg-1, 0deg),
     transparent 0deg,
     transparent 280deg,
-    rgba(255, 59, 48, 0.4) 310deg,
-    #ff3b30 340deg,
+    rgba(139, 92, 246, 0.4) 310deg,
+    #8b5cf6 340deg,
     #ffffff 352deg,
-    #ff3b30 358deg,
+    #8b5cf6 358deg,
     transparent 360deg
   );
   animation: ringRotate1 2.2s linear infinite;
@@ -195,8 +195,8 @@ body.intro-active {
     from var(--ring-deg-2, 180deg),
     transparent 0deg,
     transparent 290deg,
-    rgba(255, 120, 40, 0.3) 320deg,
-    #ff7828 345deg,
+    rgba(167, 139, 250, 0.3) 320deg,
+    #a78bfa 345deg,
     #ffffff 355deg,
     transparent 360deg
   );
@@ -218,7 +218,7 @@ body.intro-active {
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 29, 46, 0.45) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.45) 0%, transparent 70%);
   filter: blur(14px);
 }
 
@@ -228,10 +228,10 @@ body.intro-active {
   height: 96px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 59, 48, 0.5);
+  border: 2px solid rgba(139, 92, 246, 0.5);
   box-shadow: 
     0 8px 30px rgba(0, 0, 0, 0.95),
-    0 0 20px rgba(229, 29, 46, 0.4);
+    0 0 20px rgba(124, 58, 237, 0.4);
 }
 
 .intro-screen__avatar-img {
@@ -321,13 +321,13 @@ body.intro-active {
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 25px rgba(255, 59, 48, 0.4);
+  text-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
 }
 
 .intro-screen__counter-pct {
   font-size: 18px;
   font-weight: 700;
-  color: #ff3b30;
+  color: #8b5cf6;
 }
 
 /* ── LASER PROGRESS TRACK ── */
@@ -342,9 +342,9 @@ body.intro-active {
 
 .intro-screen__track-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ff3b30 0%, #ff7828 60%, #ffffff 100%);
+  background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 60%, #ffffff 100%);
   border-radius: 99px;
-  box-shadow: 0 0 14px rgba(255, 59, 48, 0.9);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.9);
   transition: width 0.08s linear;
 }
 
@@ -364,7 +364,7 @@ body.intro-active {
 }
 
 .intro-screen__telemetry-prompt {
-  color: #ff3b30;
+  color: #8b5cf6;
   font-weight: 800;
 }
 
@@ -377,7 +377,7 @@ body.intro-active {
 .intro-screen__telemetry-cursor {
   width: 5px;
   height: 11px;
-  background: #ff3b30;
+  background: #8b5cf6;
   animation: cursorBlink 0.8s infinite;
 }
 
@@ -409,8 +409,8 @@ body.intro-active {
 }
 
 .intro-screen__skip-btn:hover {
-  background: rgba(255, 59, 48, 0.15);
-  border-color: rgba(255, 59, 48, 0.4);
+  background: rgba(139, 92, 246, 0.15);
+  border-color: rgba(139, 92, 246, 0.4);
   color: #ffffff;
 }
 

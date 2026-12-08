@@ -4,9 +4,10 @@ import './Navbar.css'
 
 const NAV_LINKS = [
   { href: '#hero',      label: 'Home' },
-  { href: '#projects',  label: 'Projects' },
+  { href: '#about',     label: 'About' },
   { href: '#skills',    label: 'Skills' },
   { href: '#education', label: 'Experience' },
+  { href: '#projects',  label: 'Projects' },
   { href: '#contact',   label: 'Contact' },
 ]
 
@@ -14,32 +15,34 @@ export default function Navbar() {
   const location = useLocation()
   const isResumePage = location.pathname === '/resume' || location.pathname === '/resume-studio'
 
-  const [scrolled,  setScrolled]  = useState(false)
-  const [activeId,  setActiveId]  = useState('hero')
-  const [menuOpen,  setMenuOpen]  = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState('hero')
+  const [menuOpen, setMenuOpen] = useState(false)
   const drawerRef = useRef(null)
 
-  /* Scroll observer */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  /* ScrollSpy */
   useEffect(() => {
     const ids = NAV_LINKS.map((l) => l.href.slice(1))
     const obs = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) setActiveId(e.target.id) })
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveId(e.target.id)
+        })
       },
-      { rootMargin: '-40% 0px -55% 0px' }
+      { rootMargin: '-38% 0px -55% 0px' }
     )
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el) })
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
     return () => obs.disconnect()
   }, [])
 
-  /* Close on outside click */
   useEffect(() => {
     const handler = (e) => {
       if (menuOpen && drawerRef.current && !drawerRef.current.contains(e.target)) {
@@ -57,9 +60,7 @@ export default function Navbar() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  if (isResumePage) {
-    return null
-  }
+  if (isResumePage) return null
 
   return (
     <nav
@@ -69,7 +70,6 @@ export default function Navbar() {
       ref={drawerRef}
     >
       <div className="navbar__inner">
-        {/* Logo */}
         <a
           href="/"
           className="navbar__logo"
@@ -84,11 +84,10 @@ export default function Navbar() {
           <div className="navbar__logo-mark" aria-hidden="true">KM</div>
           <div className="navbar__logo-text">
             <span className="navbar__logo-name">Kavya Modi</span>
-            <span className="navbar__logo-role">Web Developer</span>
+            <span className="navbar__logo-role">Kavya OS · Developer</span>
           </div>
         </a>
 
-        {/* Desktop links */}
         <ul className="navbar__links" role="list">
           {NAV_LINKS.map(({ href, label }) => (
             <li key={href}>
@@ -102,27 +101,33 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li>
-            <a href="/resume" className="navbar__link navbar__cta">
-              Resume Studio ✦
-            </a>
-          </li>
         </ul>
 
-        {/* Hamburger */}
-        <button
-          className={`navbar__hamburger ${menuOpen ? 'open' : ''}`}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-drawer"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((p) => !p)}
-          type="button"
-        >
-          <span /><span /><span />
-        </button>
+        <div className="navbar__actions">
+          <a href="/Kavya-Modi-Resume.pdf" download="Kavya-Modi-Resume.pdf" className="navbar__cv-pill">
+            <span>CV</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+          <a href="/resume" className="navbar__cta">
+            Resume Studio ✦
+          </a>
+          <button
+            className={`navbar__hamburger ${menuOpen ? 'open' : ''}`}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-drawer"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((p) => !p)}
+            type="button"
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Drawer */}
       <div
         id="mobile-drawer"
         className={`navbar__mobile-drawer ${menuOpen ? 'open' : ''}`}
@@ -133,7 +138,7 @@ export default function Navbar() {
             <li key={href}>
               <a
                 href={href}
-                className={`navbar__link ${activeId === href.slice(1) ? 'navbar__link--active' : ''}`}
+                className={`navbar__mobile-link ${activeId === href.slice(1) ? 'navbar__mobile-link--active' : ''}`}
                 onClick={(e) => handleNav(e, href)}
               >
                 {label}
@@ -142,14 +147,14 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="navbar__mobile-actions">
+          <a href="/resume" className="navbar__quick-pill navbar__quick-pill--primary">
+            Resume Studio ✦
+          </a>
+          <a href="/Kavya-Modi-Resume.pdf" download="Kavya-Modi-Resume.pdf" className="navbar__quick-pill">
+            Download PDF CV
+          </a>
           <a href="mailto:kavyamodi746@gmail.com" className="navbar__quick-pill">
-            ✉ Email Me
-          </a>
-          <a href="https://wa.me/917041116223" target="_blank" rel="noopener noreferrer" className="navbar__quick-pill">
-            💬 WhatsApp
-          </a>
-          <a href="/resume" className="navbar__quick-pill">
-            📄 Resume
+            Email Me
           </a>
         </div>
       </div>

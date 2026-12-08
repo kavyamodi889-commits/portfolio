@@ -153,7 +153,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="section contact-section" id="contact" aria-labelledby="contact-heading">
+    <section className="section section--charcoal contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="container">
         {/* Section Header */}
         <header className="section-header">
@@ -248,7 +248,6 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="contact__link"
-                      aria-label={`Connect on ${link.label}`}
                     >
                       <span className="contact__link-icon" aria-hidden="true">
                         {renderContactIcon(link.icon)}

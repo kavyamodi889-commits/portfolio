@@ -238,7 +238,7 @@ export default function Education() {
   }
 
   return (
-    <section className="section education-section" id="education" aria-labelledby="education-heading">
+    <section className="section section--ivory education-section" id="education" aria-labelledby="education-heading">
       {/* Ambient background glow orbs */}
       <div className="edu__ambient-orb edu__ambient-orb--left" aria-hidden="true" />
       <div className="edu__ambient-orb edu__ambient-orb--right" aria-hidden="true" />

@@ -1,10 +1,11 @@
 import Hero from '../components/Hero/Hero'
 import SystemPotential from '../components/Showcase/SystemPotential'
-import Projects from '../components/Projects/Projects'
+import SectionDivider from '../components/Common/SectionDivider'
 import Skills from '../components/Skills/Skills'
 import Terminal from '../components/Terminal/Terminal'
-import Architecture from '../components/Architecture/Architecture'
 import Education from '../components/Education/Education'
+import Projects from '../components/Projects/Projects'
+import Architecture from '../components/Architecture/Architecture'
 import RecruiterView from '../components/Recruiter/RecruiterView'
 import ArchitectureFAQ from '../components/Showcase/ArchitectureFAQ'
 import Contact from '../components/Contact/Contact'
@@ -12,34 +13,38 @@ import Contact from '../components/Contact/Contact'
 export default function Home() {
   return (
     <main id="main-content">
-      {/* 1. Flagship Hero Showcase — Reference Scroll Lighting, 3D Tilt & Laser Fencing */}
+      {/* 1. Cinematic Personal Hero & Verified Metrics Ribbon (Warm Ivory) */}
       <Hero />
 
-      {/* 2. System Potential & Rotating Word Bento Grid */}
+      {/* 2. Interactive About & Bento Developer Matrix (Warm Ivory) */}
       <SystemPotential />
 
-      {/* 3. Featured Projects */}
-      <Projects />
+      <SectionDivider from="ivory" to="charcoal" />
 
-      {/* 4. Technical Skills */}
+      {/* 3. Technology & Skills Showcase + Interactive Developer Terminal (Deep Charcoal) */}
       <Skills />
-
-      {/* 5. Interactive Developer Terminal */}
       <Terminal />
 
-      {/* 6. Project Architecture Explorer */}
-      <Architecture />
+      <SectionDivider from="charcoal" to="ivory" />
 
-      {/* 7. Education and Experience */}
+      {/* 4. Experience Timeline, Education & Verified Certifications (Warm Ivory) */}
       <Education />
 
-      {/* 8. Recruiter View & Resume Studio Showcase */}
-      <RecruiterView />
+      <SectionDivider from="ivory" to="charcoal" />
 
-      {/* 9. High-Tech Engineering FAQ Accordion (Reference 35s) */}
+      {/* 5. Featured Projects Gallery, Case Studies & Architecture Explorer (Deep Charcoal) */}
+      <Projects />
+      <Architecture />
+
+      <SectionDivider from="charcoal" to="ivory" />
+
+      {/* 6. Resume Studio Showcase & Engineering FAQ (Warm Ivory) */}
+      <RecruiterView />
       <ArchitectureFAQ />
 
-      {/* 10. Contact & Footer */}
+      <SectionDivider from="ivory" to="charcoal" />
+
+      {/* 7. Contact Section & Premium Footer (Deep Charcoal) */}
       <Contact />
     </main>
   )

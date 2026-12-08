@@ -277,7 +277,7 @@ export default function Terminal() {
   }
 
   return (
-    <section className="section terminal-section" id="terminal" aria-labelledby="terminal-heading">
+    <section className="section section--charcoal terminal-section" id="terminal" aria-labelledby="terminal-heading">
       <div className="container">
         <header className="section-header">
           <span className="section-label">Interactive Experience</span>

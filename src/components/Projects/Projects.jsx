@@ -7,8 +7,8 @@ const PROJECT_META = {
   'glovix-anand': {
     metric: 'Sub-Second CDN',
     metricSub: 'GLOBAL EDUCATION PORTAL',
-    themeColor: '#ff5722',
-    accentGrad: 'linear-gradient(135deg, #ff5722 0%, #ea580c 100%)',
+    themeColor: '#8b5cf6',
+    accentGrad: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
     displayUrl: 'glovix.netlify.app',
     destinations: ['🇺🇸 USA', '🇬🇧 UK', '🇨🇦 Canada', '🇦🇺 Australia', '🇪🇺 Europe'],
     statHighlight: '500+ Students Guided',
@@ -23,7 +23,7 @@ const PROJECT_META = {
       type: 'education',
       badge: 'TOP DESTINATIONS',
       sub: 'IELTS & VISA INTAKE ENGINE',
-      accent: '#ff5722',
+      accent: '#8b5cf6',
       metricVal: '500+',
       metricLbl: 'STUDENTS GUIDED',
       secVal: '99.4%',
@@ -330,7 +330,7 @@ export default function Projects() {
   }
 
   return (
-    <section className="section projects-section" id="projects" aria-labelledby="projects-heading">
+    <section className="section section--charcoal projects-section" id="projects" aria-labelledby="projects-heading">
       {/* Dynamic Ambient Background Glows */}
       <div
         className="projects__ambient-glow projects__ambient-glow--primary"

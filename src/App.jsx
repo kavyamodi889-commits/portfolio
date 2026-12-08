@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar/Navbar'
 import Home from './pages/Home'
 import ResumeStudio from './pages/ResumeStudio'
 import ScrollToTop from './components/Common/ScrollToTop'
 import IntroSequence from './components/Common/IntroSequence'
 import './index.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 function ScrollProgress() {
   const [progress, setProgress] = useState(0)
@@ -33,6 +37,7 @@ function ScrollProgress() {
 function CursorFollower() {
   useEffect(() => {
     if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const dot = document.getElementById('cursor-dot')
     const ring = document.getElementById('cursor-ring')
@@ -50,17 +55,17 @@ function CursorFollower() {
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`
     }
 
+    const interactiveSel = 'a, button, [role="button"], .bento-card, .skill-card-ed, .proj-card-ed, .cert-card-ed'
+
     const handleMouseEnter = (e) => {
-      const el = e.target.closest('a, button, [role="button"], .card, .skill-badge-pill, .odyssey-filter-pill, .project-card, .cert-card, .core-pillar-card')
-      if (el) {
+      if (e.target.closest(interactiveSel)) {
         ring.classList.add('cursor-ring--hover')
         dot.classList.add('cursor-dot--hover')
       }
     }
 
     const handleMouseLeave = (e) => {
-      const el = e.target.closest('a, button, [role="button"], .card, .skill-badge-pill, .odyssey-filter-pill, .project-card, .cert-card, .core-pillar-card')
-      if (el) {
+      if (e.target.closest(interactiveSel)) {
         ring.classList.remove('cursor-ring--hover')
         dot.classList.remove('cursor-dot--hover')
       }
@@ -71,18 +76,15 @@ function CursorFollower() {
     document.addEventListener('mouseout', handleMouseLeave, { passive: true })
 
     const loop = () => {
-      // Ring lags behind cursor
-      ringX += (mouseX - ringX) * 0.1
-      ringY += (mouseY - ringY) * 0.1
+      ringX += (mouseX - ringX) * 0.14
+      ringY += (mouseY - ringY) * 0.14
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`
 
-      // Ambient glow lags more slowly
-      glowX += (mouseX - glowX) * 0.07
-      glowY += (mouseY - glowY) * 0.07
+      glowX += (mouseX - glowX) * 0.08
+      glowY += (mouseY - glowY) * 0.08
       if (ambientGlow) {
         ambientGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`
       }
-
       animId = requestAnimationFrame(loop)
     }
     loop()
@@ -104,116 +106,63 @@ function CursorFollower() {
   )
 }
 
-function ScrollRevealListener() {
+function GSAPScrollAnimations() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    // Elements revealed with default fade-up
-    const fadeUpSelectors = [
-      '.section-header',
-      '.skill-category',
-      '.timeline__card',
-      '.edu-card',
-      '.arch__canvas',
-      '.terminal-window',
-      '.recruiter__preview-container',
-      '.contact__form-card',
-      '.saas-panel',
-      '.saas-trust-rail',
-      '.saas-showcase__header',
-      '.reveal-target',
-      '.crimson-quote-card',
-      '.work-process-card',
-      '.edu-process-row',
-    ]
+    const mm = gsap.matchMedia()
 
-    // Elements revealed from left
-    const fadeLeftSelectors = [
-      '.contact__info',
-      '.hero__col-left',
-      '.recruiter__card',
-    ]
+    const ctx = gsap.context(() => {
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // Animate section headers cleanly on scroll
+        gsap.utils.toArray('.section-header, .gsap-reveal').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 22 },
+            {
+              y: 0,
+              duration: 0.6,
+              ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          )
+        })
 
-    // Elements revealed from right
-    const fadeRightSelectors = [
-      '.contact__form-container',
-      '.hero__col-right',
-    ]
-
-    // Elements revealed with scale
-    const scaleSelectors = [
-      '.cert-card',
-      '.core-pillar-card',
-      '.hero__metric-card',
-      '.saas-metric-card',
-    ]
-
-    const checkVisible = () => {
-      const windowH = window.innerHeight || 800
-      const threshold = windowH * 0.92
-
-      document.querySelectorAll('.reveal-on-scroll, .reveal-on-scroll--left, .reveal-on-scroll--right, .reveal-on-scroll--scale').forEach((el) => {
-        const rect = el.getBoundingClientRect()
-        if (rect.top <= threshold) {
-          el.classList.add('is-revealed')
-        }
-      })
-    }
-
-    const initElements = () => {
-      fadeUpSelectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, i) => {
-          if (!el.classList.contains('reveal-on-scroll')) {
-            el.classList.add('reveal-on-scroll')
-            el.style.transitionDelay = `${i * 40}ms`
-          }
+        // Staggered card grids
+        gsap.utils.toArray('.gsap-stagger-grid').forEach((grid) => {
+          const children = grid.children
+          if (!children || !children.length) return
+          gsap.fromTo(
+            children,
+            { y: 20 },
+            {
+              y: 0,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: grid,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          )
         })
       })
-      fadeLeftSelectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, i) => {
-          if (!el.classList.contains('reveal-on-scroll--left')) {
-            el.classList.add('reveal-on-scroll--left')
-            el.style.transitionDelay = `${i * 50}ms`
-          }
-        })
-      })
-      fadeRightSelectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, i) => {
-          if (!el.classList.contains('reveal-on-scroll--right')) {
-            el.classList.add('reveal-on-scroll--right')
-            el.style.transitionDelay = `${i * 50}ms`
-          }
-        })
-      })
-      scaleSelectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, i) => {
-          if (!el.classList.contains('reveal-on-scroll--scale')) {
-            el.classList.add('reveal-on-scroll--scale')
-            el.style.transitionDelay = `${i * 60}ms`
-          }
-        })
-      })
-      checkVisible()
-    }
+    })
 
-    initElements()
-    const t1 = setTimeout(checkVisible, 80)
-    const t2 = setTimeout(checkVisible, 300)
-    const t3 = setTimeout(checkVisible, 800)
-
-    window.addEventListener('scroll', checkVisible, { passive: true })
-    window.addEventListener('resize', checkVisible, { passive: true })
-
-    const mutationObserver = new MutationObserver(() => { initElements() })
-    mutationObserver.observe(document.body, { childList: true, subtree: true })
+    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 250)
 
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-      clearTimeout(t3)
-      window.removeEventListener('scroll', checkVisible)
-      window.removeEventListener('resize', checkVisible)
-      mutationObserver.disconnect()
+      clearTimeout(refreshTimer)
+      mm.revert()
+      ctx.revert()
     }
   }, [pathname])
 
@@ -221,13 +170,20 @@ function ScrollRevealListener() {
 }
 
 function PageScrollReset() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }
+    if (hash) {
+      const target = document.querySelector(hash)
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+        return
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pathname, hash])
   return null
 }
 
@@ -237,14 +193,13 @@ export default function App() {
       <PageScrollReset />
       <ScrollProgress />
       <CursorFollower />
-      <ScrollRevealListener />
+      <GSAPScrollAnimations />
       <IntroSequence />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/resume" element={<ResumeStudio />} />
         <Route path="/resume-studio" element={<ResumeStudio />} />
-        {/* Redirect all other unknown paths to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ScrollToTop />

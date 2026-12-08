@@ -18,7 +18,7 @@ export default function Architecture() {
   }
 
   return (
-    <section className="section architecture-section" id="architecture" aria-labelledby="arch-heading">
+    <section className="section section--charcoal architecture-section" id="architecture" aria-labelledby="arch-heading">
       <div className="container">
         <header className="section-header">
           <span className="section-label">Engineering Deep-Dive</span>

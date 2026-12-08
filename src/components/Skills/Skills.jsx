@@ -21,11 +21,11 @@ const CATEGORY_ICONS = {
 }
 
 const CATEGORY_ACCENTS = {
-  'Languages & Frameworks': '#ff5722',
+  'Languages & Frameworks': '#8b5cf6',
   'Styling & UI':           '#a855f7',
   'Databases & Storage':    '#06b6d4',
   'Tools & DevOps':         '#10b981',
-  'Professional Skills':    '#f59e0b',
+  'Professional Skills':    '#c4b5fd',
 }
 
 const TOP_SKILLS = ['React', 'JavaScript', 'PHP', 'Python', 'MySQL', 'Node.js', 'HTML5', 'CSS3']
@@ -44,7 +44,7 @@ export default function Skills() {
   const totalSkills = skills.reduce((acc, g) => acc + g.items.length, 0)
 
   return (
-    <section className="section skills-section" id="skills" aria-labelledby="skills-heading">
+    <section className="section section--charcoal skills-section" id="skills" aria-labelledby="skills-heading">
       {/* Ambient orbs */}
       <div className="skills__orb skills__orb--left" aria-hidden="true" />
       <div className="skills__orb skills__orb--right" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function Skills() {
                             strokeDasharray: `${(pct / 100) * 94.25} 94.25`,
                             stroke: isActive ? '#ffffff' : CATEGORY_ACCENTS[
                               skills.find(g => g.items.includes(skill))?.category
-                            ] || '#ff5722',
+                            ] || '#8b5cf6',
                           }}
                         />
                       </svg>

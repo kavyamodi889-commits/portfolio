@@ -42,7 +42,7 @@
 }
 
 .studio-back-link:hover {
-  color: #ff7828;
+  color: #a78bfa;
 }
 
 .studio-sidebar__heading {
@@ -75,7 +75,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ff7828;
+  color: #a78bfa;
   font-family: var(--font-mono);
 }
 
@@ -103,14 +103,14 @@
 }
 
 .studio-template-btn:hover {
-  border-color: rgba(255, 87, 34, 0.35);
+  border-color: rgba(124, 58, 237, 0.35);
   background: rgba(25, 29, 45, 0.8);
 }
 
 .studio-template-btn.active {
-  border-color: #ff5722;
-  background: rgba(255, 87, 34, 0.12);
-  box-shadow: 0 0 20px rgba(255, 87, 34, 0.2);
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
 }
 
 .studio-template-btn__name {
@@ -121,7 +121,7 @@
 }
 
 .studio-template-btn.active .studio-template-btn__name {
-  color: #ff7828;
+  color: #a78bfa;
 }
 
 .studio-template-btn__desc {
@@ -168,8 +168,8 @@
 }
 
 .studio-toggle input:checked + .studio-toggle__track {
-  background: #ff5722;
-  box-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+  background: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
 }
 
 .studio-toggle__thumb {
@@ -206,9 +206,9 @@
 
 .studio-download-msg {
   font-size: var(--text-xs);
-  color: #ff7828;
-  background: rgba(255, 87, 34, 0.12);
-  border: 1px solid rgba(255, 87, 34, 0.3);
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.3);
   border-radius: var(--radius-md);
   padding: var(--space-3);
   line-height: var(--leading-relaxed);
@@ -232,10 +232,10 @@
 .studio-info__steps code {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  background: rgba(255, 87, 34, 0.15);
+  background: rgba(124, 58, 237, 0.15);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  color: #ff7828;
+  color: #a78bfa;
 }
 
 /* Preview area */
@@ -253,7 +253,7 @@
 #resume-print-area {
   width: 100%;
   max-width: 794px; /* A4 width in px at 96dpi */
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 87, 34, 0.1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(124, 58, 237, 0.1);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: #ffffff;

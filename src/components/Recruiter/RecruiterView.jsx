@@ -34,7 +34,7 @@ export default function RecruiterView() {
   }
 
   return (
-    <section className="section recruiter-section" id="recruiter" aria-labelledby="recruiter-heading">
+    <section className="section section--ivory recruiter-section" id="recruiter" aria-labelledby="recruiter-heading">
       <div className="container">
         <header className="section-header">
           <span className="section-label">Hiring &amp; Recruiter Hub</span>
@@ -63,7 +63,9 @@ export default function RecruiterView() {
                 </div>
                 <div className="recruiter__fact">
                   <span className="recruiter__fact-label">Industry Role</span>
-                  <span className="recruiter__fact-value">Web Developer Intern @ Anugrah Accounting</span>
+                  <span className="recruiter__fact-value">
+                    {experience[0] ? `${experience[0].role} @ ${experience[0].company}` : 'Operating Executive @ Pattern LLC'}
+                  </span>
                 </div>
                 <div className="recruiter__fact">
                   <span className="recruiter__fact-label">Primary Stack</span>

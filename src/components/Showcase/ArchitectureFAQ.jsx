@@ -32,7 +32,7 @@ export default function ArchitectureFAQ() {
   }
 
   return (
-    <section className="arch-faq" id="faq" aria-label="Frequently Asked Questions">
+    <section className="section section--ivory arch-faq" id="faq" aria-label="Frequently Asked Questions">
       <div className="container arch-faq__container">
         <div className="arch-faq__header">
           <div className="arch-faq__badge border-glow-pulse">
@@ -52,14 +52,19 @@ export default function ArchitectureFAQ() {
               <div
                 key={idx}
                 className={`arch-faq__item ${isOpen ? 'arch-faq__item--open' : ''}`}
-                onClick={() => toggle(idx)}
               >
-                <div className="arch-faq__question">
-                  <span className="arch-faq__icon">{isOpen ? '▾' : '▸'}</span>
+                <button
+                  type="button"
+                  className="arch-faq__question"
+                  onClick={() => toggle(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
+                >
+                  <span className="arch-faq__icon" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
                   <span className="arch-faq__q-text">{item.q}</span>
-                </div>
+                </button>
                 {isOpen && (
-                  <div className="arch-faq__answer">
+                  <div className="arch-faq__answer" id={`faq-answer-${idx}`}>
                     <p>{item.a}</p>
                   </div>
                 )}

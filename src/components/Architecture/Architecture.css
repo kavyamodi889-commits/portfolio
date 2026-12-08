@@ -16,6 +16,7 @@
   padding-bottom: var(--space-2);
   margin-bottom: var(--space-8);
   scrollbar-width: thin;
+  max-width: 100%;
 }
 
 .arch__tab-btn {
@@ -36,14 +37,14 @@
 }
 
 .arch__tab-btn:hover {
-  border-color: rgba(255, 87, 34, 0.4);
+  border-color: rgba(124, 58, 237, 0.4);
   transform: translateY(-2px);
 }
 
 .arch__tab-btn.active {
   background: rgba(22, 25, 38, 0.9);
   border-color: var(--solar);
-  box-shadow: 0 4px 20px rgba(255, 87, 34, 0.25);
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
 }
 
 .arch__tab-title {
@@ -53,7 +54,7 @@
 }
 
 .arch__tab-btn.active .arch__tab-title {
-  color: #ff7828;
+  color: #a78bfa;
 }
 
 .arch__tab-tech {
@@ -70,7 +71,7 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-2xl);
   padding: var(--space-8);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 87, 34, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(124, 58, 237, 0.1);
 }
 
 .arch__canvas-header {
@@ -86,7 +87,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 700;
-  color: #ff7828;
+  color: #a78bfa;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -154,20 +155,20 @@
 }
 
 .arch__node-card:hover {
-  border-color: rgba(255, 87, 34, 0.4);
+  border-color: rgba(124, 58, 237, 0.4);
   transform: translateX(4px);
 }
 
 .arch__node-card--active {
   background: rgba(26, 30, 48, 0.9);
-  border-color: #ff5722;
-  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.25), 0 8px 25px rgba(0, 0, 0, 0.5);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25), 0 8px 25px rgba(0, 0, 0, 0.5);
 }
 
 .arch__node-cat {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: #ff7828;
+  color: #a78bfa;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -198,18 +199,18 @@
 .arch__connector-line {
   width: 2px;
   height: 22px;
-  background: linear-gradient(to bottom, #ff5722, rgba(255, 87, 34, 0.2));
+  background: linear-gradient(to bottom, #7c3aed, rgba(124, 58, 237, 0.2));
   margin-left: var(--space-4);
 }
 
 .arch__connector-label {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #ff7828;
-  background: rgba(255, 87, 34, 0.12);
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
   padding: 2px 8px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 87, 34, 0.25);
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 /* Inspector */
@@ -233,13 +234,13 @@
   display: inline-block;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: #ff7828;
-  background: rgba(255, 87, 34, 0.12);
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
   padding: 3px 8px;
   border-radius: var(--radius-md);
   margin-bottom: var(--space-2);
   font-weight: 700;
-  border: 1px solid rgba(255, 87, 34, 0.25);
+  border: 1px solid rgba(124, 58, 237, 0.25);
 }
 
 .arch__inspector-title {
@@ -269,6 +270,12 @@
   font-weight: 700;
 }
 
+.arch__inspector-sub {
+  font-size: var(--text-sm);
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
 .arch__inspector-text {
   font-size: var(--text-sm);
   color: var(--text-3);
@@ -279,18 +286,39 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: #ff7828;
+  color: #a78bfa;
   font-size: var(--text-sm);
   font-weight: 700;
-  background: rgba(255, 87, 34, 0.12);
+  background: rgba(124, 58, 237, 0.12);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 87, 34, 0.3);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+@media (max-width: 860px) {
+  .arch__tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .arch__tab-btn {
+    flex: 1 1 210px;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 640px) {
   .architecture-section {
     padding: 70px 0 50px;
+  }
+  .arch__tabs {
+    flex-direction: column;
+    overflow-x: visible;
+    gap: 10px;
+  }
+  .arch__tab-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 16px;
   }
   .arch__canvas {
     padding: 20px 16px;

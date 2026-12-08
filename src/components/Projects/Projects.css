@@ -8,9 +8,9 @@
 /* ── Section Shell ── */
 .projects-section {
   position: relative;
-  background: #07080a;
+  background: var(--charcoal);
   overflow: hidden;
-  padding: 100px 0 80px;
+  padding: clamp(72px, 8vw, 108px) 0 80px;
 }
 
 .projects__bg-grid {
@@ -76,7 +76,7 @@
   padding: 6px 16px;
   margin-bottom: 16px;
 }
-.badge-spark { color: #ff3b30; font-size: 10px; }
+.badge-spark { color: #8b5cf6; font-size: 10px; }
 
 /* ════════════════════════════════════════════════════════════════
    FILTER PILLS — "My Visual Diary" Tab Row
@@ -516,7 +516,7 @@
   text-transform: uppercase;
   color: #475569;
 }
-.gallery-footer__spark { color: #ff3b30; font-size: 11px; }
+.gallery-footer__spark { color: #8b5cf6; font-size: 11px; }
 
 /* ── Floating Hologram Chip (absolute, top-right) ── */
 .gallery-card__chip {
