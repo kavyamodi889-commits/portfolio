@@ -266,7 +266,9 @@ function IconChevronRight() {
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All')
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [activeTab, setActiveTab] = useState('specs') // 'specs' | 'architecture'
+  const [activeTab, setActiveTab] = useState('specs') // 'specs' | 'architecture' | 'blueprint'
+  const [autoPlay, setAutoPlay] = useState(false)
+  const [copiedId, setCopiedId] = useState(null)
   const touchStartX = useRef(null)
   const deckRef = useRef(null)
 
@@ -306,12 +308,30 @@ export default function Projects() {
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return
       if (e.key === 'ArrowLeft') handlePrev()
       if (e.key === 'ArrowRight') handleNext()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [handlePrev, handleNext])
+
+  // Optional Auto-Tour cycle
+  useEffect(() => {
+    if (!autoPlay || filtered.length <= 1) return
+    const id = setInterval(() => {
+      setCurrentIndex((prev) => (prev < filtered.length - 1 ? prev + 1 : 0))
+    }, 4000)
+    return () => clearInterval(id)
+  }, [autoPlay, filtered.length])
+
+  const handleCopySummary = (proj) => {
+    const summary = `${proj.title} (${proj.year}) — ${proj.shortDescription} | Stack: ${proj.tech.join(', ')}${proj.live ? ` | Live: ${proj.live}` : ''}${proj.github ? ` | GitHub: ${proj.github}` : ''}`
+    navigator.clipboard?.writeText(summary).then(() => {
+      setCopiedId(proj.id)
+      setTimeout(() => setCopiedId(null), 2200)
+    })
+  }
 
   // Touch Swipe Handlers for mobile & tablet
   const handleTouchStart = (e) => {
@@ -549,6 +569,16 @@ export default function Projects() {
             >
               <IconChevronRight />
             </button>
+
+            <button
+              type="button"
+              className={`gallery-autoplay-btn font-mono ${autoPlay ? 'gallery-autoplay-btn--active' : ''}`}
+              onClick={() => setAutoPlay((p) => !p)}
+              aria-pressed={autoPlay}
+              title={autoPlay ? 'Pause auto-tour' : 'Auto-tour projects'}
+            >
+              {autoPlay ? '⏸ Pause' : '▶ Auto-Tour'}
+            </button>
           </div>
 
           {/* Interactive Pagination Step Dots */}
@@ -617,6 +647,15 @@ export default function Projects() {
             >
               <span>◆ System Highlights</span>
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'blueprint'}
+              className={`telemetry__tab-btn ${activeTab === 'blueprint' ? 'telemetry__tab-btn--active' : ''}`}
+              onClick={() => setActiveTab('blueprint')}
+            >
+              <span>⚡ Live Blueprint</span>
+            </button>
           </div>
 
           {/* Tab Content 1: Capabilities */}
@@ -658,6 +697,35 @@ export default function Projects() {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Tab Content 3: Interactive System Blueprint */}
+          {activeTab === 'blueprint' && (
+            <div className="telemetry__specs-box animate-fade-in">
+              <div className="telemetry__specs-metric-bar">
+                <span className="telemetry__metric-val font-mono">Pipeline Flow</span>
+                <span className="telemetry__metric-sub font-mono">{activeProject.category.toUpperCase()}</span>
+              </div>
+              <div className="telemetry__blueprint-grid">
+                <div className="blueprint-node">
+                  <span className="blueprint-node__step font-mono">01 · PRESENTATION</span>
+                  <strong className="blueprint-node__title">{activeProject.tech[0] || 'Client UI'}</strong>
+                  <span className="blueprint-node__sub">Responsive interface &amp; input validation</span>
+                </div>
+                <span className="blueprint-arrow" aria-hidden="true">→</span>
+                <div className="blueprint-node">
+                  <span className="blueprint-node__step font-mono">02 · CORE LOGIC</span>
+                  <strong className="blueprint-node__title">{activeProject.tech[1] || 'Application Layer'}</strong>
+                  <span className="blueprint-node__sub">{meta.metricSub}</span>
+                </div>
+                <span className="blueprint-arrow" aria-hidden="true">→</span>
+                <div className="blueprint-node">
+                  <span className="blueprint-node__step font-mono">03 · DELIVERY / DATA</span>
+                  <strong className="blueprint-node__title">{activeProject.tech[2] || activeProject.status}</strong>
+                  <span className="blueprint-node__sub">{meta.metric}</span>
+                </div>
+              </div>
             </div>
           )}
 
@@ -707,6 +775,14 @@ export default function Projects() {
                 <span>Source Code</span>
               </a>
             )}
+
+            <button
+              type="button"
+              className="telemetry__btn telemetry__btn--ghost"
+              onClick={() => handleCopySummary(activeProject)}
+            >
+              <span>{copiedId === activeProject.id ? '✓ Summary Copied' : '⎘ Copy Case Study'}</span>
+            </button>
           </div>
         </div>
 
