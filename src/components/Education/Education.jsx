@@ -207,6 +207,8 @@ export default function Education() {
   const [touchStart, setTouchStart] = useState(0)
   const [touchEnd, setTouchEnd] = useState(0)
   const [activeStep, setActiveStep] = useState(0)
+  const [certFilter, setCertFilter] = useState('All')
+  const [selectedCert, setSelectedCert] = useState(null)
   const containerRef = useRef(null)
 
   const hasExperience = experience.length > 0
@@ -227,6 +229,10 @@ export default function Education() {
     const handleKeyDown = (e) => {
       // Only trigger if user is viewing or focusing around the education section
       if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return
+      if (e.key === 'Escape') {
+        setSelectedCert(null)
+        return
+      }
       if (e.key === 'ArrowLeft') {
         handlePrev()
       } else if (e.key === 'ArrowRight') {
@@ -654,49 +660,169 @@ export default function Education() {
 
         </div>
 
-        {/* ── VERIFIED CERTIFICATIONS & ACHIEVEMENTS GRID ── */}
-        {hasCertifications && (
-          <div className="cert-section animate-fade-in">
-            <div className="cert-section__header">
-              <div>
-                <span className="section-label">Verified Qualifications</span>
-                <h3 className="cert-section__title">Certificates &amp; Achievements</h3>
+        {/* ── VERIFIED CERTIFICATIONS & ACHIEVEMENTS GALLERY ── */}
+        {hasCertifications && (() => {
+          const allCredentials = [
+            ...achievements.map((ach) => ({
+              id: ach.id,
+              kind: 'honor',
+              category: 'Honors & Distinction',
+              filterGroup: 'Honors',
+              title: ach.title,
+              issuer: ach.description,
+              date: ach.year || '2026',
+              badge: 'DISTINCTION',
+              summary: ach.description,
+            })),
+            ...certifications.map((cert) => ({
+              id: cert.id,
+              kind: 'cert',
+              category: cert.category,
+              filterGroup:
+                cert.category === 'Programming'
+                  ? 'Programming'
+                  : cert.category === 'Security' || cert.category === 'Artificial Intelligence'
+                    ? 'AI & Security'
+                    : 'Experience & Training',
+              title: cert.title,
+              issuer: cert.issuer,
+              date: cert.date,
+              badge: 'VERIFIED',
+              summary: `Official credential issued by ${cert.issuer} (${cert.date}) in ${cert.category}.`,
+            })),
+          ]
+
+          const filterTabs = ['All', 'Honors', 'Programming', 'AI & Security', 'Experience & Training']
+          const filteredCreds =
+            certFilter === 'All'
+              ? allCredentials
+              : allCredentials.filter((item) => item.filterGroup === certFilter)
+
+          const handleSpotlight = (e) => {
+            const rect = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+            e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
+          }
+
+          return (
+            <div className="cert-section animate-fade-in">
+              <div className="cert-section__header cert-section__header--split">
+                <div>
+                  <span className="section-label">Verified Qualifications</span>
+                  <h3 className="cert-section__title">Certificates &amp; Achievements</h3>
+                  <p className="cert-section__sub">
+                    Click any credential to inspect verified details across academic honors, AI, cybersecurity, Python, and industrial training.
+                  </p>
+                </div>
+
+                <div className="cert-filters" role="tablist" aria-label="Filter credentials by category">
+                  {filterTabs.map((tab) => {
+                    const count =
+                      tab === 'All'
+                        ? allCredentials.length
+                        : allCredentials.filter((i) => i.filterGroup === tab).length
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        role="tab"
+                        aria-selected={certFilter === tab}
+                        className={`cert-filter-pill ${certFilter === tab ? 'cert-filter-pill--active' : ''}`}
+                        onClick={() => setCertFilter(tab)}
+                      >
+                        <span>{tab}</span>
+                        <span className="cert-filter-count font-mono">{count}</span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-              <p className="cert-section__sub">
-                Official credentials verifying Python programming, cybersecurity foundations, AI chatbot development, and practical internship execution.
-              </p>
-            </div>
 
-            <div className="cert__grid">
-              {certifications.map((cert) => (
-                <div key={cert.id} className="cert-card">
-                  <div className="cert-card__icon" aria-hidden="true">
-                    {cert.category === 'Programming' ? '🐍'
-                      : cert.category === 'Security' ? '🔐'
-                      : cert.category === 'Artificial Intelligence' ? '🤖'
-                      : '🏆'}
-                  </div>
-                  <div className="cert-card__content">
-                    <span className="cert-card__category">{cert.category}</span>
-                    <h4 className="cert-card__title">{cert.title}</h4>
-                    <p className="cert-card__issuer">{cert.issuer} · {cert.date}</p>
+              <div className="cert__grid">
+                {filteredCreds.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`cert-card ${item.kind === 'honor' ? 'cert-card--achieve' : ''}`}
+                    onMouseMove={handleSpotlight}
+                    onClick={() => setSelectedCert(item)}
+                  >
+                    <div className="cert-card__spotlight" aria-hidden="true" />
+                    <div className="cert-card__top">
+                      <div className="cert-card__seal" aria-hidden="true">
+                        {item.kind === 'honor' ? (
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                            <path d="M4 22h16" />
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                          </svg>
+                        ) : (
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="8" r="6" />
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                          </svg>
+                        )}
+                      </div>
+                      <span className="cert-card__verified font-mono">
+                        <span className="cert-card__dot" />
+                        {item.badge} · {item.date}
+                      </span>
+                    </div>
+
+                    <div className="cert-card__content">
+                      <span className="cert-card__category">{item.category}</span>
+                      <h4 className="cert-card__title">{item.title}</h4>
+                      <p className="cert-card__issuer">{item.issuer}</p>
+                    </div>
+
+                    <div className="cert-card__foot font-mono">
+                      <span>Inspect Credential</span>
+                      <span aria-hidden="true">↗</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {selectedCert && (
+                <div
+                  className="cert-modal-backdrop"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="cert-modal-title"
+                  onClick={() => setSelectedCert(null)}
+                >
+                  <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
+                    <div className="cert-modal__header">
+                      <span className="cert-modal__badge font-mono">
+                        ✦ {selectedCert.badge} · {selectedCert.date}
+                      </span>
+                      <button
+                        type="button"
+                        className="cert-modal__close"
+                        onClick={() => setSelectedCert(null)}
+                        aria-label="Close credential details"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <span className="cert-modal__cat font-mono">{selectedCert.category}</span>
+                    <h4 id="cert-modal-title" className="cert-modal__title">{selectedCert.title}</h4>
+                    <p className="cert-modal__issuer">{selectedCert.issuer}</p>
+                    <div className="cert-modal__divider" />
+                    <p className="cert-modal__summary">{selectedCert.summary}</p>
+                    <div className="cert-modal__meta font-mono">
+                      <span>HOLDER: KAVYA MODI</span>
+                      <span>STATUS: AUTHENTICATED</span>
+                    </div>
                   </div>
                 </div>
-              ))}
-
-              {achievements.map((ach) => (
-                <div key={ach.id} className="cert-card cert-card--achieve">
-                  <div className="cert-card__icon" aria-hidden="true">⭐</div>
-                  <div className="cert-card__content">
-                    <span className="cert-card__category">Honors &amp; Distinction</span>
-                    <h4 className="cert-card__title">{ach.title}</h4>
-                    <p className="cert-card__issuer">{ach.description}</p>
-                  </div>
-                </div>
-              ))}
+              )}
             </div>
-          </div>
-        )}
+          )
+        })()}
 
       </div>
     </section>

@@ -1,434 +1,360 @@
 /* ════════════════════════════════════════════════════════════════
-   HYPNOTIC EDITORIAL INTRO SEQUENCE
-   Matching Reference Design: Monumental Crimson PORTFOLIO,
-   Double Laser Fencing Ring around Kavya's Portrait, & Precision Telemetry
+   INTRO SEQUENCE — LUXURY CINEMATIC FILM REVEAL
+   Deep Slate Navy, Warm Ivory & Champagne Gold (2.39:1 Widescreen)
    ════════════════════════════════════════════════════════════════ */
 
 body.intro-active {
-  overflow: hidden !important;
-  user-select: none;
+  overflow: hidden;
 }
 
 .intro-screen {
   position: fixed;
   inset: 0;
-  z-index: 10000;
+  z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #243444 0%, #16212c 55%, #0e151d 100%);
+  color: #f5f2ec;
   overflow: hidden;
-  background: #050508;
-  pointer-events: all;
+  user-select: none;
 }
 
-.intro-screen--unveiling {
-  pointer-events: none;
-  background: transparent !important;
-}
-
-/* ── CINEMATIC DUAL SHUTTER CURTAINS ── */
+/* ── Widescreen Cinema Letterbox Curtains ── */
 .intro-curtain {
-  position: absolute;
+  position: fixed;
   left: 0;
-  right: 0;
   width: 100%;
-  height: 50.5%;
-  background: #050508;
-  z-index: 1;
-  pointer-events: none;
-  transition: transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  height: 11vh;
+  min-height: 54px;
+  background: #0b1118;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(18px, 4vw, 48px);
+  transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 .intro-curtain--top {
   top: 0;
-  transform-origin: top center;
-  box-shadow: 0 10px 70px rgba(0, 0, 0, 0.98);
+  border-bottom: 1px solid rgba(196, 164, 105, 0.24);
 }
 
 .intro-curtain--bottom {
   bottom: 0;
-  transform-origin: bottom center;
-  box-shadow: 0 -10px 70px rgba(0, 0, 0, 0.98);
+  border-top: 1px solid rgba(196, 164, 105, 0.24);
+}
+
+.intro-reel-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(230, 222, 200, 0.62);
+}
+
+/* Unveil curtain split */
+.intro-screen--unveiling {
+  background: transparent;
+  pointer-events: none;
 }
 
 .intro-screen--unveiling .intro-curtain--top {
-  transform: translateY(-102%);
+  transform: translateY(-105%);
 }
 
 .intro-screen--unveiling .intro-curtain--bottom {
-  transform: translateY(102%);
+  transform: translateY(105%);
 }
 
-.intro-screen--unveiling .intro-screen__watermark,
-.intro-screen--unveiling .intro-screen__ambient,
 .intro-screen--unveiling .intro-screen__lockup,
+.intro-screen--unveiling .intro-screen__ambient,
+.intro-screen--unveiling .intro-screen__watermark,
 .intro-screen--unveiling .intro-screen__skip-btn {
   opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.4s ease, transform 0.5s ease;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── MONUMENTAL CRIMSON "PORTFOLIO" WATERMARK IN BACKGROUND ── */
-.intro-screen__watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  max-width: 1600px;
-  text-align: center;
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-  opacity: 0.18;
-}
-
-.intro-screen__watermark span {
-  font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: clamp(6rem, 20vw, 22rem);
-  line-height: 0.85;
-  letter-spacing: -0.01em;
-  color: #c41c2c;
-  display: block;
-  text-shadow: 0 0 80px rgba(74, 101, 123, 0.6);
-  background: linear-gradient(180deg, #d82335 0%, #aa1422 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: watermarkBreath 4s ease-in-out infinite alternate;
-}
-
-@keyframes watermarkBreath {
-  0% { transform: scale(0.98); opacity: 0.14; }
-  100% { transform: scale(1.02); opacity: 0.22; }
-}
-
-/* ── AMBIENT CRIMSON BLOOM ── */
+/* ── Ambient Anamorphic Light Sweep & Film Grain ── */
 .intro-screen__ambient {
   position: absolute;
   inset: 0;
-  z-index: 2;
   pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-screen__anamorphic {
+  position: absolute;
+  top: 44%;
+  left: -30%;
+  width: 160%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 164, 105, 0.08) 25%,
+    rgba(230, 222, 200, 0.55) 50%,
+    rgba(196, 164, 105, 0.08) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 60px 14px rgba(196, 164, 105, 0.16);
+  animation: anamorphicGlide 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes anamorphicGlide {
+  0% { transform: translateX(-8%) scaleY(0.8); opacity: 0.55; }
+  100% { transform: translateX(8%) scaleY(1.2); opacity: 0.95; }
+}
+
+.intro-screen__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 42%, rgba(7, 11, 16, 0.72) 100%);
+}
+
+.intro-screen__grain {
+  position: absolute;
+  inset: -50%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+
+/* ── Editorial Watermark ── */
+.intro-screen__watermark {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
-.intro-screen__ambient-glow {
-  position: absolute;
-  width: 650px;
-  height: 650px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(74, 101, 123, 0.25) 0%, rgba(91, 115, 139, 0.08) 45%, transparent 70%);
-  filter: blur(70px);
-  animation: introGlowPulse 3s ease-in-out infinite alternate;
+.intro-screen__watermark span {
+  font-family: var(--font-sans);
+  font-size: clamp(3.6rem, 13vw, 11rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(196, 164, 105, 0.045);
+  white-space: nowrap;
 }
 
-@keyframes introGlowPulse {
-  0% { transform: scale(0.94); opacity: 0.7; }
-  100% { transform: scale(1.06); opacity: 1; }
-}
-
-.intro-screen__grid {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%);
-  mask-image: radial-gradient(circle, black 40%, transparent 80%);
-}
-
-/* ── CENTRAL GLASSMORHPIC LOCKUP ── */
+/* ── Central Lockup ── */
 .intro-screen__lockup {
   position: relative;
-  z-index: 3;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
   text-align: center;
-  max-width: 500px;
-  padding: 0 20px;
+  padding: 24px;
+  max-width: 540px;
+  width: 100%;
+  animation: cinemaFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ── DOUBLE LASER FENCING RING (KAVYA'S PORTRAIT) ── */
-.intro-screen__avatar-container {
+@keyframes cinemaFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Cinema Portrait Frame with Registration Corners ── */
+.intro-screen__cinema-frame {
   position: relative;
-  width: 110px;
-  height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 12px;
+  margin-bottom: 22px;
 }
 
-.intro-screen__laser-ring {
+.intro-corner {
   position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
+  width: 14px;
+  height: 14px;
+  border-color: #c4a469;
+  border-style: solid;
+  opacity: 0.85;
 }
 
-.intro-screen__laser-ring--outer {
-  inset: -4px;
-  background: conic-gradient(
-    from var(--ring-deg-1, 0deg),
-    transparent 0deg,
-    transparent 280deg,
-    rgba(91, 115, 139, 0.4) 310deg,
-    #5b738b 340deg,
-    #ffffff 352deg,
-    #5b738b 358deg,
-    transparent 360deg
-  );
-  animation: ringRotate1 2.2s linear infinite;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 2.5px;
-}
-
-.intro-screen__laser-ring--inner {
-  inset: -10px;
-  background: conic-gradient(
-    from var(--ring-deg-2, 180deg),
-    transparent 0deg,
-    transparent 290deg,
-    rgba(124, 147, 166, 0.3) 320deg,
-    #7c93a6 345deg,
-    #ffffff 355deg,
-    transparent 360deg
-  );
-  animation: ringRotate2 3.4s linear infinite reverse;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1.5px;
-  opacity: 0.6;
-}
-
-@property --ring-deg-1 { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@property --ring-deg-2 { syntax: '<angle>'; inherits: false; initial-value: 180deg; }
-
-@keyframes ringRotate1 { 0% { --ring-deg-1: 0deg; } 100% { --ring-deg-1: 360deg; } }
-@keyframes ringRotate2 { 0% { --ring-deg-2: 180deg; } 100% { --ring-deg-2: -180deg; } }
-
-.intro-screen__avatar-aura {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(74, 101, 123, 0.45) 0%, transparent 70%);
-  filter: blur(14px);
-}
+.intro-corner--tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.intro-corner--tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.intro-corner--bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.intro-corner--br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
 .intro-screen__avatar-frame {
   position: relative;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
+  width: 112px;
+  height: 132px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 2px solid rgba(91, 115, 139, 0.5);
-  box-shadow: 
-    0 8px 30px rgba(0, 0, 0, 0.95),
-    0 0 20px rgba(74, 101, 123, 0.4);
+  border: 1px solid rgba(230, 222, 200, 0.28);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(196, 164, 105, 0.2);
 }
 
 .intro-screen__avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: top center;
+  animation: kenBurnsZoom 2.4s ease-out forwards;
 }
 
-.intro-screen__avatar-status {
+@keyframes kenBurnsZoom {
+  from { transform: scale(1.12); filter: saturate(0.85) contrast(1.06); }
+  to { transform: scale(1); filter: saturate(1) contrast(1.02); }
+}
+
+.intro-screen__avatar-sheen {
   position: absolute;
-  bottom: 5px;
-  right: 5px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #10b981;
-  border: 2px solid #050508;
-  box-shadow: 0 0 8px #10b981;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(230, 222, 200, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: filmSheen 1.8s 0.25s ease-out forwards;
 }
 
-/* ── BRAND IDENTITY ── */
-.intro-screen__brand-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+@keyframes filmSheen {
+  to { transform: translateX(120%); }
 }
 
-.intro-screen__greeting-script {
-  font-family: 'Caveat', cursive;
-  font-size: 22px;
-  color: #fca5a5;
-  transform: rotate(-3deg);
-  text-shadow: 0 0 8px rgba(252, 165, 165, 0.4);
+/* ── Editorial Typography ── */
+.intro-screen__kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: #c4a469;
+  margin-bottom: 8px;
 }
 
 .intro-screen__name {
-  font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: 34px;
-  letter-spacing: 0.05em;
-  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f5f2ec;
+  line-height: 1.05;
   margin: 0;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
 }
 
-.intro-screen__tags {
+.intro-screen__divider {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
+  margin: 12px auto 10px;
+  width: 180px;
 }
 
-.intro-screen__tag {
-  font-family: var(--font-mono, monospace);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 2px 7px;
-  border-radius: 4px;
+.intro-screen__divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 164, 105, 0.75), transparent);
 }
 
-.intro-screen__tag--role {
+.intro-screen__divider-diamond {
+  font-size: 9px;
+  color: #c4a469;
+}
+
+.intro-screen__subtitle {
+  font-size: 13px;
   color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.03em;
+  margin: 0 0 24px;
 }
 
-.intro-screen__tag--merit {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+.intro-gold {
+  color: #e6dec8;
+  font-weight: 600;
 }
 
-/* ── DIGITAL PRECISION COUNTER ── */
-.intro-screen__counter {
+/* ── Hairline Progress Bar ── */
+.intro-screen__progress-wrap {
+  width: min(340px, 86vw);
   display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 2px;
-  margin-top: 4px;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.intro-screen__counter-num {
-  font-size: 44px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  text-shadow: 0 0 25px rgba(91, 115, 139, 0.4);
-}
-
-.intro-screen__counter-pct {
-  font-size: 18px;
-  font-weight: 700;
-  color: #5b738b;
-}
-
-/* ── LASER PROGRESS TRACK ── */
 .intro-screen__track {
-  width: 240px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 99px;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
   overflow: hidden;
-  position: relative;
 }
 
 .intro-screen__track-fill {
   height: 100%;
-  background: linear-gradient(90deg, #5b738b 0%, #7c93a6 60%, #ffffff 100%);
-  border-radius: 99px;
-  box-shadow: 0 0 14px rgba(91, 115, 139, 0.9);
-  transition: width 0.08s linear;
+  background: linear-gradient(90deg, #5b738b 0%, #c4a469 65%, #efeae1 100%);
+  box-shadow: 0 0 12px rgba(196, 164, 105, 0.7);
+  transition: width 0.05s linear;
 }
 
-/* ── TELEMETRY CONSOLE READOUT ── */
-.intro-screen__telemetry {
+.intro-screen__progress-foot {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   font-size: 10px;
-  letter-spacing: 0.1em;
-  color: #94a3b8;
-  padding: 5px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  max-width: 420px;
+  letter-spacing: 0.12em;
+  color: rgba(230, 222, 200, 0.68);
 }
 
-.intro-screen__telemetry-prompt {
-  color: #5b738b;
-  font-weight: 800;
-}
-
-.intro-screen__telemetry-text {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.intro-screen__telemetry-cursor {
-  width: 5px;
-  height: 11px;
-  background: #5b738b;
-  animation: cursorBlink 0.8s infinite;
-}
-
-@keyframes cursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* ── SKIP BUTTON ── */
+/* ── Skip Button ── */
 .intro-screen__skip-btn {
-  position: absolute;
-  bottom: 30px;
-  right: 32px;
-  z-index: 10;
+  position: fixed;
+  bottom: calc(11vh + 16px);
+  right: clamp(16px, 4vw, 40px);
+  z-index: 15;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-  font-family: var(--font-mono, monospace);
-  font-size: 11px;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(31, 45, 58, 0.78);
+  border: 1px solid rgba(196, 164, 105, 0.35);
+  color: #e6dec8;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   cursor: pointer;
+  backdrop-filter: blur(10px);
   transition: all 0.2s ease;
 }
 
 .intro-screen__skip-btn:hover {
-  background: rgba(91, 115, 139, 0.15);
-  border-color: rgba(91, 115, 139, 0.4);
+  background: #4a657b;
+  border-color: #c4a469;
   color: #ffffff;
 }
 
 .intro-screen__skip-kbd {
-  font-size: 9px;
-  padding: 2px 5px;
-  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.08);
-  color: #cbd5e1;
+  color: #c4a469;
 }
 
-@media (max-width: 600px) {
-  .intro-screen__skip-btn {
-    bottom: 20px;
-    right: 20px;
+@media (max-width: 520px) {
+  .intro-curtain {
+    height: 8vh;
+    min-height: 44px;
   }
+  .intro-reel-meta {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+  .intro-screen__skip-btn {
+    bottom: calc(8vh + 14px);
+    right: 16px;
+  }
+}
 
-  .intro-screen__track {
-    width: 200px;
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen__anamorphic,
+  .intro-screen__avatar-img,
+  .intro-screen__avatar-sheen {
+    animation: none !important;
   }
 }

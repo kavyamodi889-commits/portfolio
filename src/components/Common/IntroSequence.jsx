@@ -2,12 +2,10 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import kavyaPortrait from '../../assets/kavya-portrait.jpg'
 import './IntroSequence.css'
 
-const BOOT_LOGS = [
-  'INITIALIZING // KAVYA MODI ARCHITECTURE v2.6',
-  'ACADEMIC MERIT // SEMCOM RANK 1 (9.55 CGPA) GOLD MEDALIST',
-  'ENTERPRISE // PATTERN LLC OPERATING PIPELINE ACTIVE',
-  'CORE SYSTEMS // REACT 19 + FASTAPI + ACID TRANSACTIONS',
-  'TELEMETRY // ALL NODES OPTIMAL & SYNCHRONIZED'
+const REEL_CHAPTERS = [
+  'ACT I  ·  SYSTEM ARCHITECTURE',
+  'ACT II  ·  FULL-STACK ENGINEERING',
+  'ACT III  ·  EDITORIAL PORTFOLIO',
 ]
 
 export default function IntroSequence({ onComplete }) {
@@ -24,7 +22,8 @@ export default function IntroSequence({ onComplete }) {
 
   const [phase, setPhase] = useState(() => (shouldSkipInitially() ? 'done' : 'charging')) // 'charging' -> 'unveiling' -> 'done'
   const [chargeProgress, setChargeProgress] = useState(0)
-  const [logIndex, setLogIndex] = useState(0)
+  const [chapterIndex, setChapterIndex] = useState(0)
+  const [frameCount, setFrameCount] = useState(0)
   const timersRef = useRef([])
   const animFrameRef = useRef(null)
 
@@ -34,33 +33,32 @@ export default function IntroSequence({ onComplete }) {
     if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
   }
 
-  // Smooth high-precision charge counter (0 -> 100% over 1.3s)
+  // Smooth 24fps cinema reel progression (0 -> 100% over 1.55s)
   const startCounter = useCallback(() => {
     const startTime = performance.now()
-    const duration = 1300
+    const duration = 1550
 
     const update = (now) => {
       const elapsed = now - startTime
       const raw = Math.min(elapsed / duration, 1)
-      // Ease out cubic
+      // Smooth sine-cubic ease for luxury film cadence
       const ease = 1 - Math.pow(1 - raw, 3)
       const pct = Math.floor(ease * 100)
-      setChargeProgress(pct)
 
-      const logIdx = Math.min(Math.floor((pct / 100) * BOOT_LOGS.length), BOOT_LOGS.length - 1)
-      setLogIndex(logIdx)
+      setChargeProgress(pct)
+      setFrameCount(Math.min(36, Math.floor(raw * 36)))
+      setChapterIndex(Math.min(Math.floor(raw * REEL_CHAPTERS.length), REEL_CHAPTERS.length - 1))
 
       if (raw < 1) {
         animFrameRef.current = requestAnimationFrame(update)
       } else {
-        // Trigger cinematic shutter split
         setPhase('unveiling')
         const tEnd = setTimeout(() => {
           setPhase('done')
           document.body.classList.remove('intro-active')
           try { sessionStorage.setItem('km_intro_seen', '1') } catch {}
           onComplete?.()
-        }, 650)
+        }, 720)
         timersRef.current.push(tEnd)
       }
     }
@@ -79,7 +77,8 @@ export default function IntroSequence({ onComplete }) {
     const onReplay = () => {
       clearAllTimers()
       setChargeProgress(0)
-      setLogIndex(0)
+      setChapterIndex(0)
+      setFrameCount(0)
       setPhase('charging')
       document.body.classList.add('intro-active')
       startCounter()
@@ -109,94 +108,99 @@ export default function IntroSequence({ onComplete }) {
 
   if (phase === 'done') return null
 
+  const secs = String(Math.floor(frameCount / 24)).padStart(2, '0')
+  const frms = String(frameCount % 24).padStart(2, '0')
+
   return (
     <aside
       className={`intro-screen intro-screen--${phase}`}
       aria-label="Loading portfolio experience"
       role="status"
     >
-      {/* ── Cinematic Dual Shutter Curtains ── */}
-      <div className="intro-curtain intro-curtain--top" aria-hidden="true" />
-      <div className="intro-curtain intro-curtain--bottom" aria-hidden="true" />
-
-      {/* ── Monumental Crimson "PORTFOLIO" Watermark in Background ── */}
-      <div className="intro-screen__watermark" aria-hidden="true">
-        <span>PORTFOLIO</span>
+      {/* ── Widescreen Cinema Letterbox Curtains ── */}
+      <div className="intro-curtain intro-curtain--top" aria-hidden="true">
+        <div className="intro-reel-meta font-mono">
+          <span>24 FPS · ANAMORPHIC 2.39:1</span>
+          <span>TC 00:00:{secs}:{frms}</span>
+        </div>
+      </div>
+      <div className="intro-curtain intro-curtain--bottom" aria-hidden="true">
+        <div className="intro-reel-meta font-mono">
+          <span>KAVYA OS · EDITION 2026</span>
+          <span>{REEL_CHAPTERS[chapterIndex]}</span>
+        </div>
       </div>
 
-      {/* ── Ambient Crimson Bloom & Ray Grid ── */}
+      {/* ── Anamorphic Gold Light Sweep & Subtle Film Grain ── */}
       <div className="intro-screen__ambient" aria-hidden="true">
-        <div className="intro-screen__ambient-glow" />
-        <div className="intro-screen__grid" />
+        <div className="intro-screen__anamorphic" />
+        <div className="intro-screen__vignette" />
+        <div className="intro-screen__grain" />
       </div>
 
-      {/* ── Central Glassmorphic Lockup ── */}
-      <div className="intro-screen__lockup">
+      {/* ── Monumental Editorial Watermark ── */}
+      <div className="intro-screen__watermark" aria-hidden="true">
+        <span>KAVYA MODI</span>
+      </div>
 
-        {/* Double Laser Fencing Ring with Kavya's Portrait */}
-        <div className="intro-screen__avatar-container">
-          <div className="intro-screen__laser-ring intro-screen__laser-ring--outer" />
-          <div className="intro-screen__laser-ring intro-screen__laser-ring--inner" />
-          <div className="intro-screen__avatar-aura" />
-          
+      {/* ── Central Luxury Cinema Frame ── */}
+      <div className="intro-screen__lockup">
+        <div className="intro-screen__cinema-frame">
+          <span className="intro-corner intro-corner--tl" aria-hidden="true" />
+          <span className="intro-corner intro-corner--tr" aria-hidden="true" />
+          <span className="intro-corner intro-corner--bl" aria-hidden="true" />
+          <span className="intro-corner intro-corner--br" aria-hidden="true" />
+
           <div className="intro-screen__avatar-frame">
             <img
               src={kavyaPortrait}
               alt="Kavya Modi"
               className="intro-screen__avatar-img"
-              width="100"
-              height="100"
+              width="124"
+              height="124"
             />
-            <span className="intro-screen__avatar-status" />
+            <div className="intro-screen__avatar-sheen" aria-hidden="true" />
           </div>
         </div>
 
-        {/* Identity & Merit Badges */}
         <div className="intro-screen__brand-box">
-          <span className="intro-screen__greeting-script">Hello, I'm</span>
-          <h2 className="intro-screen__name">KAVYA MODI</h2>
-          <div className="intro-screen__tags">
-            <span className="intro-screen__tag intro-screen__tag--role">WEB DEVELOPER &amp; ARCHITECT</span>
-            <span className="intro-screen__tag intro-screen__tag--merit">★ SEMCOM RANK 1</span>
+          <span className="intro-screen__kicker font-mono">PRESENTING THE PORTFOLIO OF</span>
+          <h2 className="intro-screen__name">Kavya Modi</h2>
+          <div className="intro-screen__divider" aria-hidden="true">
+            <span className="intro-screen__divider-line" />
+            <span className="intro-screen__divider-diamond">◆</span>
+            <span className="intro-screen__divider-line" />
+          </div>
+          <p className="intro-screen__subtitle">
+            Web Developer &amp; Software Architect · <span className="intro-gold">Rank 1 Gold Medalist</span>
+          </p>
+        </div>
+
+        {/* Hairline Champagne-Gold Cinema Progress */}
+        <div className="intro-screen__progress-wrap">
+          <div className="intro-screen__track">
+            <div
+              className="intro-screen__track-fill"
+              style={{ width: `${chargeProgress}%` }}
+            />
+          </div>
+          <div className="intro-screen__progress-foot font-mono">
+            <span>{REEL_CHAPTERS[chapterIndex]}</span>
+            <span className="intro-gold">{String(chargeProgress).padStart(2, '0')}%</span>
           </div>
         </div>
-
-        {/* Digital Precision Percentage Counter */}
-        <div className="intro-screen__counter">
-          <span className="intro-screen__counter-num font-mono">
-            {String(chargeProgress).padStart(2, '0')}
-          </span>
-          <span className="intro-screen__counter-pct font-mono">%</span>
-        </div>
-
-        {/* Laser Progress Track */}
-        <div className="intro-screen__track">
-          <div
-            className="intro-screen__track-fill"
-            style={{ width: `${chargeProgress}%` }}
-          />
-        </div>
-
-        {/* Telemetry Console Readout */}
-        <div className="intro-screen__telemetry font-mono">
-          <span className="intro-screen__telemetry-prompt">&gt;</span>
-          <span className="intro-screen__telemetry-text">{BOOT_LOGS[logIndex]}</span>
-          <span className="intro-screen__telemetry-cursor" />
-        </div>
-
       </div>
 
-      {/* Skip Action Button */}
+      {/* Skip Film Button */}
       <button
         type="button"
         className="intro-screen__skip-btn"
         onClick={skipIntro}
-        title="Skip intro animation (Esc)"
+        title="Skip intro film (Esc)"
       >
-        <span>Skip</span>
+        <span>Skip Film</span>
         <span className="intro-screen__skip-kbd">Esc</span>
       </button>
-
     </aside>
   )
 }
