@@ -5,6 +5,29 @@ import './Education.css'
 /* ── MILESTONES DATA FOR 3D COVERFLOW ODYSSEY (INSPIRED BY REFERENCE IMAGES) ── */
 const MILESTONES = [
   {
+    id: 'prazeon-ai',
+    filterTag: 'Prazeon AI',
+    role: 'Software Engineer Intern — Web Application Development',
+    institution: 'Prazeon AI Pvt. Ltd.',
+    period: 'Dec 2026 – Present',
+    location: 'Remote · Ahmedabad, Gujarat',
+    type: 'Software Engineering',
+    badge: 'ACTIVE INTERNSHIP',
+    metric: '6 Months',
+    metricSub: 'PRODUCT ENGINEERING',
+    icon: '💻',
+    theme: 'slate',
+    accentColor: '#4a657b',
+    description:
+      'Software Engineer Intern (Web Application Development) at Prazeon AI Pvt. Ltd., working closely with the engineering team on company product development and continuous improvement of web-based software products.',
+    highlights: [
+      'Developing and enhancing production web-based products with the core engineering team',
+      'Contributing to full-stack feature architecture, UI/UX implementation, and clean code',
+      'Operating within enterprise confidentiality, security, and agile delivery standards',
+    ],
+    tech: ['Web Application Development', 'React', 'JavaScript', 'Full-Stack', 'Product Engineering'],
+  },
+  {
     id: 'pattern-llc',
     filterTag: 'Pattern LLC',
     role: 'Operating Executive',
@@ -89,7 +112,7 @@ const MILESTONES = [
     metricSub: 'INDUSTRY RIGOR',
     icon: '🔐',
     theme: 'violet',
-    accentColor: '#a855f7',
+    accentColor: '#7c93a6',
     description:
       'Rigorous external certifications validating programming mastery, secure system principles, and generative artificial intelligence architectures from accredited bodies.',
     highlights: [
@@ -161,7 +184,7 @@ const CORE_PILLARS = [
     tag: 'CERTIFIED FOUNDATIONS',
     desc: 'Industry-certified in Python Data Structures, Cybersecurity, and GenAI chatbot development from recognized global bodies.',
     badge: '5 CREDENTIALS',
-    accent: '#a855f7',
+    accent: '#7c93a6',
   },
 ]
 

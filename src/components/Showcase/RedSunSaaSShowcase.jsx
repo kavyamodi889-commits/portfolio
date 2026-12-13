@@ -47,7 +47,7 @@ const BAR_DATA = {
 }
 
 const IMPORTERS = [
-  { id: 'huse', name: 'Fluse Users', color: '#a855f7', desc: 'Active lead ingestion & sync' },
+  { id: 'huse', name: 'Fluse Users', color: '#7c93a6', desc: 'Active lead ingestion & sync' },
   { id: 'penta', name: 'Penta Users', color: '#06b6d4', desc: 'Enterprise webhook pipeline' },
   { id: 'border', name: 'Border Users', color: '#3b82f6', desc: 'Cross-border payment gateways' },
 ]

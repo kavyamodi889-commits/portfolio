@@ -76,7 +76,7 @@
   padding: 6px 16px;
   margin-bottom: 16px;
 }
-.badge-spark { color: #8b5cf6; font-size: 10px; }
+.badge-spark { color: #5b738b; font-size: 10px; }
 
 /* ════════════════════════════════════════════════════════════════
    FILTER PILLS — "My Visual Diary" Tab Row
@@ -516,7 +516,7 @@
   text-transform: uppercase;
   color: #475569;
 }
-.gallery-footer__spark { color: #8b5cf6; font-size: 11px; }
+.gallery-footer__spark { color: #5b738b; font-size: 11px; }
 
 /* ── Floating Hologram Chip (absolute, top-right) ── */
 .gallery-card__chip {
@@ -804,7 +804,7 @@
 .telemetry-console {
   margin-top: 44px;
   background: rgba(18, 20, 31, 0.92);
-  border: 1px solid rgba(167, 139, 250, 0.2);
+  border: 1px solid rgba(124, 147, 166, 0.2);
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -855,7 +855,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #a78bfa;
+  color: #7c93a6;
 }
 
 .telemetry__specs-list {
@@ -877,8 +877,8 @@
 .telemetry__icon-chip {
   font-size: 11px;
   color: #e2e8f0;
-  background: rgba(124, 58, 237, 0.14);
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  background: rgba(74, 101, 123, 0.14);
+  border: 1px solid rgba(124, 147, 166, 0.25);
   border-radius: 999px;
   padding: 5px 12px;
 }
@@ -893,7 +893,7 @@
 .telemetry__tech-pill {
   font-size: 11.5px;
   font-weight: 600;
-  color: #c4b5fd;
+  color: #c4a469;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -910,8 +910,8 @@
   border-color: rgba(255, 255, 255, 0.16);
 }
 .telemetry__btn--gh:hover {
-  background: rgba(124, 58, 237, 0.2);
-  border-color: #a78bfa;
+  background: rgba(74, 101, 123, 0.2);
+  border-color: #7c93a6;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -927,7 +927,7 @@
 .blueprint-node {
   flex: 1 1 180px;
   background: rgba(15, 16, 23, 0.8);
-  border: 1px solid rgba(167, 139, 250, 0.22);
+  border: 1px solid rgba(124, 147, 166, 0.22);
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
@@ -937,7 +937,7 @@
 
 .blueprint-node__step {
   font-size: 10px;
-  color: #a78bfa;
+  color: #7c93a6;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -954,7 +954,7 @@
 }
 
 .blueprint-arrow {
-  color: #a78bfa;
+  color: #7c93a6;
   font-size: 18px;
   font-weight: 800;
 }
@@ -973,8 +973,8 @@
 }
 .gallery-autoplay-btn:hover,
 .gallery-autoplay-btn--active {
-  background: rgba(124, 58, 237, 0.24);
-  border-color: #a78bfa;
+  background: rgba(74, 101, 123, 0.24);
+  border-color: #7c93a6;
   color: #ffffff;
 }
 
@@ -1002,9 +1002,9 @@
 .project-rail__count {
   font-size: 11px;
   font-weight: 700;
-  color: #c4b5fd;
-  background: rgba(124, 58, 237, 0.16);
-  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: #c4a469;
+  background: rgba(74, 101, 123, 0.16);
+  border: 1px solid rgba(124, 147, 166, 0.25);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -1033,13 +1033,13 @@
 
 .project-rail__card:hover {
   transform: translateY(-3px);
-  border-color: rgba(167, 139, 250, 0.45);
+  border-color: rgba(124, 147, 166, 0.45);
   background: rgba(26, 29, 44, 0.96);
 }
 
 .project-rail__card--active {
-  background: rgba(124, 58, 237, 0.14);
-  border-color: var(--card-accent, #8b5cf6);
+  background: rgba(74, 101, 123, 0.14);
+  border-color: var(--card-accent, #5b738b);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
@@ -1094,7 +1094,7 @@
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 11px;
-  color: #c4b5fd;
+  color: #c4a469;
 }
 
 .rail-card__active-beam {
@@ -1103,7 +1103,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--card-accent, #8b5cf6);
+  background: var(--card-accent, #5b738b);
 }
 
 /* ── Count Bar ── */
@@ -1126,7 +1126,7 @@
 .projects__count-line {
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+  background: linear-gradient(90deg, #5b738b, #c4a469);
   transition: width 0.35s ease;
 }
 

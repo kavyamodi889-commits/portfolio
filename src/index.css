@@ -8,25 +8,25 @@
 
 :root {
   /* ── Light Surfaces (Warm Ivory / Alabaster) ── */
-  --ivory:            #faf8f5;
-  --ivory-alt:        #f3efe9;
+  --ivory:            #f5f2ec;
+  --ivory-alt:        #efeae1;
   --surface-light:    #ffffff;
-  --surface-tint:     #f5f3ff;
+  --surface-tint:     #f0f4f7;
 
   /* ── Dark Surfaces (Deep Charcoal / Obsidian) ── */
-  --charcoal:         #0f1017;
-  --charcoal-2:       #161822;
+  --charcoal:         #1f2d3a;
+  --charcoal-2:       #283949;
   --charcoal-card:    rgba(24, 26, 39, 0.86);
 
   /* ── Brand Accents (Lavender & Violet) ── */
-  --violet:           #7c3aed;
-  --violet-bright:    #8b5cf6;
-  --violet-deep:      #5b21b6;
-  --lavender:         #c4b5fd;
-  --lavender-soft:    #ede9fe;
-  --lavender-subtle:  rgba(124, 58, 237, 0.08);
-  --lavender-border:  rgba(124, 58, 237, 0.24);
-  --violet-glow:      rgba(124, 58, 237, 0.28);
+  --violet:           #4a657b;
+  --violet-bright:    #5b738b;
+  --violet-deep:      #2d3b48;
+  --lavender:         #c4a469;
+  --lavender-soft:    #e6dec8;
+  --lavender-subtle:  rgba(74, 101, 123, 0.08);
+  --lavender-border:  rgba(74, 101, 123, 0.24);
+  --violet-glow:      rgba(74, 101, 123, 0.28);
 
   /* ── Ink & Text Tokens ── */
   --ink:              #111827;
@@ -42,21 +42,21 @@
   --shadow-light-sm:  0 2px 10px rgba(17, 24, 39, 0.04);
   --shadow-light-md:  0 12px 32px -8px rgba(17, 24, 39, 0.08);
   --shadow-light-lg:  0 24px 56px -12px rgba(17, 24, 39, 0.12);
-  --shadow-violet:    0 12px 32px -6px rgba(124, 58, 237, 0.35);
+  --shadow-violet:    0 12px 32px -6px rgba(74, 101, 123, 0.35);
   --shadow-dark-lg:   0 24px 60px rgba(0, 0, 0, 0.55);
 
   /* ── Legacy Compatibility Tokens (for Resume Studio & shared components) ── */
-  --bg:               #0f1017;
-  --bg-alt:           #161822;
+  --bg:               #1f2d3a;
+  --bg-alt:           #283949;
   --surface:          rgba(24, 26, 39, 0.86);
   --surface-2:        #1b1e2e;
   --surface-solid:    #141622;
-  --border:           rgba(124, 58, 237, 0.24);
+  --border:           rgba(74, 101, 123, 0.24);
   --border-subtle:    rgba(255, 255, 255, 0.08);
   --border-2:         rgba(255, 255, 255, 0.1);
-  --solar:            #7c3aed;
-  --solar-amber:      #a78bfa;
-  --solar-light:      rgba(124, 58, 237, 0.14);
+  --solar:            #4a657b;
+  --solar-amber:      #7c93a6;
+  --solar-light:      rgba(74, 101, 123, 0.14);
   --emerald:          #10b981;
   --cyan:             #06b6d4;
   --text:             #ffffff;
@@ -64,18 +64,18 @@
   --text-3:           #94a3b8;
   --text-4:           #94a3b8;
 
-  --color-bg:         #0f1017;
-  --color-bg-alt:     #161822;
+  --color-bg:         #1f2d3a;
+  --color-bg-alt:     #283949;
   --color-surface:    rgba(24, 26, 39, 0.86);
   --color-border:     rgba(255, 255, 255, 0.1);
   --color-text:       #ffffff;
   --color-text-muted: #94a3b8;
-  --color-primary:    #7c3aed;
-  --color-accent:     #8b5cf6;
+  --color-primary:    #4a657b;
+  --color-accent:     #5b738b;
 
-  --grad-violet:      linear-gradient(135deg, #8b5cf6 0%, #7c3aed 55%, #5b21b6 100%);
-  --grad-solar:       linear-gradient(135deg, #8b5cf6 0%, #7c3aed 55%, #5b21b6 100%);
-  --grad-hero:        linear-gradient(135deg, #111827 20%, #7c3aed 85%);
+  --grad-violet:      linear-gradient(135deg, #5b738b 0%, #4a657b 55%, #2d3b48 100%);
+  --grad-solar:       linear-gradient(135deg, #5b738b 0%, #4a657b 55%, #2d3b48 100%);
+  --grad-hero:        linear-gradient(135deg, #111827 20%, #4a657b 85%);
 
   --nav-height:       76px;
 
@@ -146,19 +146,19 @@ body {
 /* ── Scrollbar ─────────────────────────────────────────────── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(124, 58, 237, 0.35) rgba(15, 16, 23, 0.08);
+  scrollbar-color: rgba(74, 101, 123, 0.35) rgba(15, 16, 23, 0.08);
 }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--ivory-alt); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.45);
+  background: rgba(74, 101, 123, 0.45);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--violet); }
 
 /* ── Selection & Focus ─────────────────────────────────────── */
 ::selection {
-  background: rgba(124, 58, 237, 0.2);
+  background: rgba(74, 101, 123, 0.2);
   color: var(--ink);
 }
 
@@ -174,10 +174,10 @@ body {
   top: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #a78bfa, #7c3aed, #5b21b6);
+  background: linear-gradient(90deg, #7c93a6, #4a657b, #2d3b48);
   z-index: 10001;
   transition: width 0.08s linear;
-  box-shadow: 0 0 10px rgba(124, 58, 237, 0.55);
+  box-shadow: 0 0 10px rgba(74, 101, 123, 0.55);
 }
 
 /* ── Container & Sections ──────────────────────────────────── */
@@ -224,7 +224,7 @@ body {
   letter-spacing: 0.14em;
   color: var(--violet);
   background: var(--lavender-soft);
-  border: 1px solid rgba(124, 58, 237, 0.22);
+  border: 1px solid rgba(74, 101, 123, 0.22);
   padding: 5px 14px;
   border-radius: var(--r-full);
   margin-bottom: 14px;
@@ -232,8 +232,8 @@ body {
 
 .section--charcoal .section-label {
   color: var(--lavender);
-  background: rgba(124, 58, 237, 0.16);
-  border-color: rgba(167, 139, 250, 0.3);
+  background: rgba(74, 101, 123, 0.16);
+  border-color: rgba(124, 147, 166, 0.3);
 }
 
 .section-label::before {
@@ -252,7 +252,7 @@ body {
 }
 
 .section-title span {
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #4a657b 0%, #7c93a6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -297,7 +297,7 @@ body {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px -6px rgba(124, 58, 237, 0.5);
+  box-shadow: 0 16px 38px -6px rgba(74, 101, 123, 0.5);
   color: #ffffff;
 }
 
@@ -325,7 +325,7 @@ body {
 
 .section--charcoal .btn-secondary:hover,
 .section--charcoal .btn-outline:hover {
-  background: rgba(124, 58, 237, 0.18);
+  background: rgba(74, 101, 123, 0.18);
   border-color: var(--lavender);
   color: #ffffff;
 }
@@ -353,7 +353,7 @@ body {
     top: 0; left: 0;
     width: 34px; height: 34px;
     border-radius: 50%;
-    border: 1.5px solid rgba(124, 58, 237, 0.45);
+    border: 1.5px solid rgba(74, 101, 123, 0.45);
     pointer-events: none;
     z-index: 99998;
     will-change: transform;
@@ -362,8 +362,8 @@ body {
   }
   .cursor-ring--hover {
     width: 50px; height: 50px;
-    border-color: rgba(124, 58, 237, 0.7);
-    background: rgba(124, 58, 237, 0.07);
+    border-color: rgba(74, 101, 123, 0.7);
+    background: rgba(74, 101, 123, 0.07);
   }
 }
 
@@ -376,7 +376,7 @@ body {
   top: 0; left: 0;
   width: 420px; height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(74, 101, 123, 0.08) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
   filter: blur(40px);

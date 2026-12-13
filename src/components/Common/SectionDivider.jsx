@@ -1,13 +1,13 @@
 /**
  * SectionDivider — Reference 1 inspired organic curved SVG transitions
- * between Warm Ivory (#faf8f5) and Deep Charcoal (#0f1017) surfaces.
+ * between Warm Ivory (#f5f2ec) and Deep Charcoal (#1f2d3a) surfaces.
  */
 export default function SectionDivider({ from = 'ivory', to = 'charcoal' }) {
   const bgMap = {
-    ivory: 'var(--ivory, #faf8f5)',
-    'ivory-alt': 'var(--ivory-alt, #f3efe9)',
-    charcoal: 'var(--charcoal, #0f1017)',
-    'charcoal-2': 'var(--charcoal-2, #161822)',
+    ivory: 'var(--ivory, #f5f2ec)',
+    'ivory-alt': 'var(--ivory-alt, #efeae1)',
+    charcoal: 'var(--charcoal, #1f2d3a)',
+    'charcoal-2': 'var(--charcoal-2, #283949)',
   }
 
   const topColor = bgMap[from] || bgMap.ivory

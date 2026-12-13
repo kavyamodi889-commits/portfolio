@@ -28,8 +28,8 @@ body.intro-active .navbar {
 .navbar--scrolled {
   top: 10px;
   background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(124, 58, 237, 0.22);
-  box-shadow: 0 14px 36px rgba(17, 24, 39, 0.1), 0 0 24px rgba(124, 58, 237, 0.08);
+  border-color: rgba(74, 101, 123, 0.22);
+  box-shadow: 0 14px 36px rgba(17, 24, 39, 0.1), 0 0 24px rgba(74, 101, 123, 0.08);
 }
 
 .navbar__inner {
@@ -62,7 +62,7 @@ body.intro-active .navbar {
   font-weight: 800;
   font-size: 13px;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 4px 14px rgba(74, 101, 123, 0.35);
 }
 
 .navbar__logo-text {
@@ -164,7 +164,7 @@ body.intro-active .navbar {
 .navbar__cta:hover {
   background: var(--violet);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32);
+  box-shadow: 0 6px 20px rgba(74, 101, 123, 0.32);
 }
 
 /* ── Hamburger ── */

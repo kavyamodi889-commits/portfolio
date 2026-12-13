@@ -47,7 +47,7 @@
 .ats-resume__contact span { display: inline-flex; align-items: center; }
 
 .ats-resume__contact a {
-  color: #5b21b6;
+  color: #2d3b48;
   text-decoration: none;
 }
 
@@ -152,13 +152,13 @@
 }
 
 .ats-entry__badge {
-  color: #7c3aed;
+  color: #4a657b;
   font-weight: 600;
 }
 
 .ats-entry__link {
   font-size: 10.5px;
-  color: #5b21b6;
+  color: #2d3b48;
   text-decoration: none;
   font-weight: 400;
 }

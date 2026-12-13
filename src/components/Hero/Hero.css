@@ -34,7 +34,7 @@
   height: 520px;
   top: -140px;
   right: -80px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(91, 115, 139, 0.16) 0%, transparent 70%);
 }
 
 .hero__orb--warm {
@@ -42,7 +42,7 @@
   height: 420px;
   bottom: 40px;
   left: -120px;
-  background: radial-gradient(circle, rgba(196, 181, 253, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(196, 164, 105, 0.25) 0%, transparent 70%);
 }
 
 .hero__grid-bg {
@@ -82,7 +82,7 @@
   padding: 6px 14px;
   border-radius: var(--r-full);
   background: var(--lavender-soft);
-  border: 1px solid rgba(124, 58, 237, 0.22);
+  border: 1px solid rgba(74, 101, 123, 0.22);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -96,7 +96,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--violet);
-  box-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 8px rgba(74, 101, 123, 0.6);
 }
 
 .hero__greeting {
@@ -163,8 +163,8 @@
   text-decoration: none;
   padding: 10px 16px;
   border-radius: var(--r-full);
-  border: 1px dashed rgba(124, 58, 237, 0.35);
-  background: rgba(124, 58, 237, 0.04);
+  border: 1px dashed rgba(74, 101, 123, 0.35);
+  background: rgba(74, 101, 123, 0.04);
   transition: all var(--dur-fast);
 }
 
@@ -232,7 +232,7 @@
   bottom: 0;
   left: 36px;
   border-radius: 32px;
-  background: linear-gradient(145deg, #ede9fe 0%, #c4b5fd 100%);
+  background: linear-gradient(145deg, #e6dec8 0%, #c4a469 100%);
   transform: rotate(3deg);
   z-index: 0;
 }
@@ -285,7 +285,7 @@
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(124, 58, 237, 0.22);
+  border: 1px solid rgba(74, 101, 123, 0.22);
   box-shadow: 0 16px 36px rgba(17, 24, 39, 0.14);
 }
 
@@ -337,8 +337,8 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(124, 58, 237, 0.18);
-  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(74, 101, 123, 0.18);
+  border: 1px solid rgba(124, 147, 166, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;

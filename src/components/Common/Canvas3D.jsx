@@ -187,7 +187,7 @@ export default function Canvas3D({ className = '' }) {
         if (p.z > 40) {
           ctx.beginPath()
           ctx.arc(p.projX, p.projY, p.size * 2.2, 0, Math.PI * 2)
-          ctx.fillStyle = p.color === '#06b6d4' ? 'rgba(6, 182, 212, 0.25)' : 'rgba(139, 92, 246, 0.25)'
+          ctx.fillStyle = p.color === '#06b6d4' ? 'rgba(6, 182, 212, 0.25)' : 'rgba(91, 115, 139, 0.25)'
           ctx.fill()
         }
       }

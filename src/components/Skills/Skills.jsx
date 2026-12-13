@@ -21,11 +21,11 @@ const CATEGORY_ICONS = {
 }
 
 const CATEGORY_ACCENTS = {
-  'Languages & Frameworks': '#8b5cf6',
-  'Styling & UI':           '#a855f7',
+  'Languages & Frameworks': '#5b738b',
+  'Styling & UI':           '#7c93a6',
   'Databases & Storage':    '#06b6d4',
   'Tools & DevOps':         '#10b981',
-  'Professional Skills':    '#c4b5fd',
+  'Professional Skills':    '#c4a469',
 }
 
 const TOP_SKILLS = ['React', 'JavaScript', 'PHP', 'Python', 'MySQL', 'Node.js', 'HTML5', 'CSS3']
@@ -113,7 +113,7 @@ export default function Skills() {
                             strokeDasharray: `${(pct / 100) * 94.25} 94.25`,
                             stroke: isActive ? '#ffffff' : CATEGORY_ACCENTS[
                               skills.find(g => g.items.includes(skill))?.category
-                            ] || '#8b5cf6',
+                            ] || '#5b738b',
                           }}
                         />
                       </svg>

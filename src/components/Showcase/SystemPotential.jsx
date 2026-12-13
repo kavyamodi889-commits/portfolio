@@ -38,7 +38,7 @@ const CAPABILITY_PILLARS = [
 ]
 
 const TERMINAL_LINES = [
-  { prefix: '$', text: ' kavya --status --verify', color: '#c4b5fd' },
+  { prefix: '$', text: ' kavya --status --verify', color: '#c4a469' },
   { prefix: '→', text: ' Role: Operating Executive @ Pattern LLC', color: '#e2e8f0' },
   { prefix: '✓', text: ' Merit: Semcom BCA Rank 1 (9.55 CGPA)', color: '#34d399' },
   { prefix: '→', text: ' Stack: React 19 · Python · PHP · MySQL', color: '#93c5fd' },
