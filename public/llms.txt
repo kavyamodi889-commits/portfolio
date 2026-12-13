@@ -19,7 +19,10 @@ Kavya Modi is an Operating Executive at Pattern LLC and Semcom BCA Rank 1 Gold M
 
 ## Featured Systems & Projects
 - [Anand Broker — AI Property Brokerage](https://broker-umber.vercel.app/): AI-powered real estate brokerage platform with multi-filter property search, INR/USD currency toggle, and Broker Login.
-- [Inquiro — Client Inquiry & CRM System](https://github.com/kavyamodi889-commits/inquiro-crm): Full-stack SaaS Client Inquiry & Management System built with React, Node.js, Express, and MySQL.
+- [Inquiro — Client Inquiry & CRM System](https://inquiro-client-inquiry-system.vercel.app): Enterprise Client Inquiry & CRM platform with INQ Tracking IDs, OTP auth, Admin KPIs, and PostgreSQL/MySQL ([GitHub](https://github.com/kavyamodi889-commits/inquiro-client-inquiry-system)).
+- [Sanskruti Investment CRM](https://github.com/kavyamodi889-commits/sanskruti-crm): Collaborative Next.js, Express, PostgreSQL, WhatsApp & Meta Graph API CRM platform.
+- [SEMCOM College Web & Publication Portal](https://github.com/kavyamodi889-commits/semcom-website): Collaborative Next.js, TypeScript, Radix UI & MongoDB institutional web and publication portal.
+- [GCET × Odoo — Human Resource Management System](https://github.com/Modikavya/GCETxODOO): Collaborative team HRMS repository under Modikavya.
 - [Kavya OS — Portfolio & Resume Studio](https://kavyamodi.vercel.app/): Interactive developer portfolio and live A4 Résumé Studio built with React, Vite, and GSAP ([GitHub](https://github.com/kavyamodi889-commits/portfolio)).
 - [BizBot AI — WhatsApp Business Automation](https://github.com/kavyamodi889-commits/whatsapp-automation): Intelligent WhatsApp Business automation, CRM lead intake, and ticketing assistant.
 - [AURA — Video Streaming & Content Platform](https://github.com/kavyamodi889-commits/youtube): Enterprise full-stack video streaming ecosystem with RTMP/HLS live playback, AI image & song search, and creator/admin portals.
