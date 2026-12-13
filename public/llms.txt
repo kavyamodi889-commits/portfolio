@@ -22,6 +22,7 @@ Kavya Modi is an Operating Executive at Pattern LLC and Semcom BCA Rank 1 Gold M
 - [BizBot AI — WhatsApp Business Automation](https://github.com/kavyamodi889-commits/whatsapp-automation): Intelligent WhatsApp Business automation, CRM lead intake, and ticketing assistant.
 - [AURA — Video Streaming & Content Platform](https://github.com/kavyamodi889-commits/youtube): Enterprise full-stack video streaming ecosystem with RTMP/HLS live playback, AI image & song search, and creator/admin portals.
 - [Anugrah Accounting Official Website](https://anugrah.gt.tc/): Production accounting & advisory platform built in PHP and MySQL ([GitHub](https://github.com/kavyamodi889-commits/anugrah-accounting)).
+- [Anand Overseas — Study Abroad & Visa Advisory](https://anand-overseas-luxury.vercel.app/): Luxury study-abroad & visa advisory platform with interactive destination telemetry, ⌘K search, Student Portal, and Admin console.
 - [Glovix — Anand Overseas](https://glovix.netlify.app/): Global education portal and IELTS intake engine deployed on Netlify.
 - [Rangila Resto](https://rangila-resto.vercel.app/): Interactive restaurant hospitality experience with dynamic reservations and cuisine discovery.
 - [Pixel Plus Media](https://pixelplusmedia.vercel.app/): Creative agency showcase with fluid motion transitions and responsive architecture.

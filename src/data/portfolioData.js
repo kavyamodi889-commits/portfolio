@@ -94,6 +94,28 @@ export const projects = [
     year: 2025,
   },
   {
+    id: "anand-overseas-luxury",
+    title: "Anand Overseas — Study Abroad & Visa Advisory",
+    shortDescription:
+      "Luxury study-abroad & visa advisory platform for Vallabh Vidyanagar featuring interactive destination telemetry (USA, UK, Canada, Germany, Australia), ⌘K search, Student Portal, and Admin panel.",
+    description:
+      "Engineered a flagship overseas education & visa advisory web application for Anand Overseas. Features interactive country & university flight-card telemetry, IELTS/PTE coaching tracks, student journey timelines, ⌘K command search, free consultation booking, and dedicated Student & Admin portals deployed on Vercel.",
+    tech: ["React", "Vite", "Tailwind CSS", "Command ⌘K UI", "Vercel"],
+    category: "Web Application",
+    status: "Active",
+    highlights: [
+      "Interactive global study destinations (USA, UK, Canada, Germany, Australia) with visa telemetry",
+      "Dedicated Student Portal, Admin console, and ⌘K global command search",
+      "IELTS & PTE test coaching, student journey timeline, and consultation booking",
+      "Production deployment on Vercel edge network with responsive mobile UX",
+    ],
+    github: null,
+    live: "https://anand-overseas-luxury.vercel.app/",
+    image: null,
+    featured: true,
+    year: 2026,
+  },
+  {
     id: "anugrah-accounting",
     title: "Anugrah Accounting Official Website",
     shortDescription:
