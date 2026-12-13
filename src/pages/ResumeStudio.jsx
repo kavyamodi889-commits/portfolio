@@ -11,26 +11,28 @@ import './ResumeStudio.css'
 
 const TEMPLATES = [
   {
-    id: 'ats',
-    label: 'ATS Professional',
-    description: 'Clean single-column format. Optimized for applicant tracking systems and recruiter tools.',
-    component: ResumeATS,
-  },
-  {
     id: 'modern',
     label: 'Modern Developer',
-    description: 'Elegant two-column layout with violet accents and refined typography.',
+    badge: 'RECOMMENDED',
+    description: 'Two-column editorial A4 layout with violet accents and refined typography.',
     component: ResumeModern,
+  },
+  {
+    id: 'ats',
+    label: 'ATS Professional',
+    badge: 'RECRUITER SAFE',
+    description: 'Clean single-column format optimized for applicant tracking systems.',
+    component: ResumeATS,
   },
   {
     id: 'minimal',
     label: 'Minimal Editorial',
-    description: 'Ultra-clean editorial style. Maximum whitespace, refined hierarchy.',
+    badge: 'CLASSIC',
+    description: 'Ultra-clean typographic layout with generous whitespace and hierarchy.',
     component: ResumeMinimal,
   },
 ]
 
-// ─── Section toggle controls ────────────────────────────────────
 const TOGGLEABLE_SECTIONS = [
   { key: 'summary',        label: 'Professional Summary' },
   { key: 'skills',         label: 'Skills' },
@@ -42,7 +44,12 @@ const TOGGLEABLE_SECTIONS = [
   { key: 'languages',      label: 'Languages' },
 ]
 
-// Check if a section has any data
+const ZOOM_LEVELS = [
+  { value: 0.8, label: '80%' },
+  { value: 0.9, label: '90%' },
+  { value: 1,   label: '100%' },
+]
+
 function hasSectionData(key) {
   switch (key) {
     case 'summary':        return !!profile.summary
@@ -60,18 +67,27 @@ function hasSectionData(key) {
 export default function ResumeStudio() {
   const [activeTemplate, setActiveTemplate] = useState('modern')
   const [sectionVisibility, setSectionVisibility] = useState({ ...resumeSections })
+  const [zoom, setZoom] = useState(1)
   const [printing, setPrinting] = useState(false)
   const previewRef = useRef(null)
 
-  const ActiveComponent = TEMPLATES.find((t) => t.id === activeTemplate)?.component ?? ResumeModern
+  const activeTemplateObj = TEMPLATES.find((t) => t.id === activeTemplate) ?? TEMPLATES[0]
+  const ActiveComponent = activeTemplateObj.component
 
   const toggleSection = (key) => {
     setSectionVisibility((prev) => ({ ...prev, [key]: !prev[key] }))
   }
 
+  const resetSections = () => {
+    setSectionVisibility({ ...resumeSections })
+  }
+
+  const enabledCount = TOGGLEABLE_SECTIONS.filter(
+    (s) => !!sectionVisibility[s.key] && hasSectionData(s.key)
+  ).length
+
   const handlePrint = () => {
     setPrinting(true)
-    // Short delay so state renders before print
     setTimeout(() => {
       window.print()
       setPrinting(false)
@@ -93,28 +109,33 @@ export default function ResumeStudio() {
 
   return (
     <div className="resume-studio-page">
-      {/* ─── Sidebar / Controls ─────────────────────────── */}
+      {/* ─── Sidebar Controls ──────────────────────────────── */}
       <aside className="resume-studio__sidebar" aria-label="Resume Studio controls">
         <div className="studio-sidebar__inner">
-          {/* Back link */}
-          <Link to="/" className="studio-back-link" aria-label="Back to portfolio">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"/>
-              <polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Portfolio
-          </Link>
+          <div className="studio-top-nav">
+            <Link to="/" className="studio-back-link" aria-label="Back to portfolio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back to Portfolio</span>
+            </Link>
+            <span className="studio-version-pill font-mono">v2.5</span>
+          </div>
 
-          <div className="studio-sidebar__section">
-            <h2 className="studio-sidebar__heading">Résumé Studio</h2>
+          <div className="studio-sidebar__hero">
+            <h1 className="studio-sidebar__heading">Résumé Studio</h1>
             <p className="studio-sidebar__sub">
-              Live preview. Changes update instantly.
+              Live A4 preview synced with <code>portfolioData.js</code> &amp; verified GitHub repos.
             </p>
           </div>
 
           {/* Template selector */}
           <div className="studio-sidebar__section">
-            <h3 className="studio-panel-label">Template</h3>
+            <div className="studio-section-head">
+              <h2 className="studio-panel-label">Template Style</h2>
+              <span className="studio-panel-count font-mono">{TEMPLATES.length} modes</span>
+            </div>
             <div className="studio-templates" role="radiogroup" aria-label="Select resume template">
               {TEMPLATES.map((t) => (
                 <button
@@ -126,7 +147,10 @@ export default function ResumeStudio() {
                   type="button"
                   id={`template-btn-${t.id}`}
                 >
-                  <div className="studio-template-btn__name">{t.label}</div>
+                  <div className="studio-template-btn__top">
+                    <span className="studio-template-btn__name">{t.label}</span>
+                    <span className="studio-template-btn__badge font-mono">{t.badge}</span>
+                  </div>
                   <div className="studio-template-btn__desc">{t.description}</div>
                 </button>
               ))}
@@ -135,10 +159,12 @@ export default function ResumeStudio() {
 
           {/* Section toggles */}
           <div className="studio-sidebar__section">
-            <h3 className="studio-panel-label">Sections</h3>
-            <p className="studio-panel-note">
-              Toggle sections on/off. This only affects the preview — your data is preserved.
-            </p>
+            <div className="studio-section-head">
+              <h2 className="studio-panel-label">Visible Sections</h2>
+              <button type="button" className="studio-reset-btn font-mono" onClick={resetSections}>
+                Reset ({enabledCount}/{TOGGLEABLE_SECTIONS.length})
+              </button>
+            </div>
             <div className="studio-toggles">
               {TOGGLEABLE_SECTIONS.map((sec) => {
                 const hasData = hasSectionData(sec.key)
@@ -146,7 +172,6 @@ export default function ResumeStudio() {
                   <label
                     key={sec.key}
                     className={`studio-toggle ${!hasData ? 'studio-toggle--no-data' : ''}`}
-                    title={!hasData ? `No ${sec.label} data yet — add to portfolioData.js` : ''}
                   >
                     <input
                       type="checkbox"
@@ -161,7 +186,6 @@ export default function ResumeStudio() {
                     </span>
                     <span className="studio-toggle__label">
                       {sec.label}
-                      {!hasData && <span className="studio-toggle__empty"> (no data)</span>}
                     </span>
                   </label>
                 )
@@ -169,59 +193,73 @@ export default function ResumeStudio() {
             </div>
           </div>
 
-          {/* Actions */}
+          {/* Primary Actions */}
           <div className="studio-sidebar__section studio-actions">
             <a
               href="/Kavya-Modi-Resume.pdf"
-              download={profile.resumeFilename ?? "Kavya-Modi-Resume.pdf"}
-              className="btn btn-primary"
+              download={profile.resumeFilename ?? 'Kavya-Modi-Resume.pdf'}
+              className="btn btn-primary studio-btn-full"
               id="resume-download-btn"
               aria-label={`Download résumé as PDF — filename: ${profile.resumeFilename}`}
-              style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span>Download PDF</span>
+              <span>Download Verified PDF</span>
             </a>
 
             <button
-              className="btn btn-secondary"
+              className="btn studio-btn-print studio-btn-full"
               onClick={handlePrint}
               disabled={printing}
               type="button"
               id="resume-print-btn"
-              aria-label="Print résumé or Save as PDF"
-              style={{ width: '100%', justifyContent: 'center' }}
+              aria-label="Print résumé or Save as Custom PDF"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
-                <rect x="6" y="14" width="12" height="8"/>
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
               </svg>
               <span>{printing ? 'Opening Print…' : 'Print / Save Custom PDF'}</span>
             </button>
           </div>
-
-          {/* Update instructions */}
-          <div className="studio-sidebar__section studio-info">
-            <h3 className="studio-panel-label">How to update</h3>
-            <ol className="studio-info__steps">
-              <li>Edit <code>src/data/portfolioData.js</code></li>
-              <li>Save the file</li>
-              <li>Preview updates automatically</li>
-              <li>Rebuild &amp; redeploy for production</li>
-            </ol>
-          </div>
         </div>
       </aside>
 
-      {/* ─── Resume Preview ──────────────────────────────── */}
+      {/* ─── Resume Preview Stage ───────────────────────────── */}
       <main className="resume-studio__preview" aria-label="Resume preview" ref={previewRef}>
-        <div id="resume-print-area">
-          <ActiveComponent data={resumeData} />
+        <div className="studio-preview-bar">
+          <div className="studio-preview-bar__info">
+            <span className="studio-preview-dot" aria-hidden="true" />
+            <span className="studio-preview-bar__title">{activeTemplateObj.label}</span>
+            <span className="studio-preview-bar__meta font-mono">A4 · 210 × 297 mm</span>
+          </div>
+
+          <div className="studio-zoom-controls" role="group" aria-label="Preview zoom level">
+            {ZOOM_LEVELS.map((z) => (
+              <button
+                key={z.value}
+                type="button"
+                className={`studio-zoom-btn font-mono ${zoom === z.value ? 'active' : ''}`}
+                onClick={() => setZoom(z.value)}
+              >
+                {z.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="studio-paper-stage">
+          <div
+            id="resume-print-area"
+            className="studio-print-area"
+            style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
+          >
+            <ActiveComponent data={resumeData} />
+          </div>
         </div>
       </main>
     </div>

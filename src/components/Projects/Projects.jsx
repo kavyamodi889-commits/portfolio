@@ -212,6 +212,32 @@ const PROJECT_META = {
       secLbl: 'DISPATCH UPTIME',
     },
   },
+  'kavya-os-portfolio': {
+    metric: '100/100 A11y',
+    metricSub: 'PORTFOLIO & RESUME STUDIO',
+    themeColor: '#7c3aed',
+    accentGrad: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
+    displayUrl: 'kavyamodi.vercel.app',
+    destinations: ['⚛️ React 19', '✨ GSAP ScrollTrigger', '📄 Resume Studio', '💻 Dev Terminal'],
+    statHighlight: '3 Live A4 Templates',
+    specIcons: ['⚛️ React 19', '✨ GSAP', '📄 A4 Print PDF', '♿ 100/100 A11y', '🚀 Vercel Edge'],
+    bulletSpecs: [
+      'Interactive Résumé Studio with ATS, Modern, and Minimal A4 Templates',
+      'GSAP ScrollTrigger Choreography with Reduced-Motion Support',
+      'Built-in Developer CLI Terminal & System Architecture Explorer',
+      'Verified 0-Overflow Responsive Layout Across 12 Device Viewports',
+    ],
+    previewUI: {
+      type: 'portfolio',
+      badge: 'KAVYA OS',
+      sub: 'PORTFOLIO & RESUME STUDIO',
+      accent: '#7c3aed',
+      metricVal: '100/100',
+      metricLbl: 'SEO & ACCESSIBILITY',
+      secVal: '3 Modes',
+      secLbl: 'A4 RESUME ENGINE',
+    },
+  },
 }
 
 /* ── SVG Icons ── */
