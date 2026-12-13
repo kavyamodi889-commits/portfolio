@@ -14,7 +14,7 @@ const TEMPLATES = [
     id: 'modern',
     label: 'Modern Developer',
     badge: 'RECOMMENDED',
-    description: 'Two-column editorial A4 layout with violet accents and refined typography.',
+    description: 'Two-column editorial A4 layout with slate-blue & gold accents and refined typography.',
     component: ResumeModern,
   },
   {

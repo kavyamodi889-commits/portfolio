@@ -204,19 +204,19 @@ export const projects = [
   },
   {
     id: "streamverse-platform",
-    title: "StreamVerse — Video Streaming Platform",
+    title: "AURA — Video Streaming & Content Platform",
     shortDescription:
-      "A full-stack video streaming and content management platform with adaptive playback, user channels, and recommendation feed.",
+      "Enterprise full-stack video streaming ecosystem with real-time RTMP/HLS live playback, AI-powered image & song search, and creator/advertiser/admin micro-apps.",
     description:
-      "A comprehensive video streaming product featuring user authentication, video uploads, adaptive bitrate playback, comments, live interactions, and recommendation feeds built with React, Node.js, Express, MongoDB, and Python services.",
+      "Built AURA, a modular full-stack video streaming and content management ecosystem powered by Node.js, Express, React, MongoDB, and Python (FastAPI). Features real-time RTMP/HLS live streaming, AI-powered image & song search, personalized content recommendations, and dedicated portals for creators, advertisers, and platform administrators.",
     tech: ["React", "Node.js", "Express", "MongoDB", "Python", "FastAPI"],
     category: "Full-Stack Platform",
     status: "Active",
     highlights: [
-      "Adaptive video streaming with offline caching",
-      "Channel creation, subscriptions, and comment threads",
-      "FastAPI microservice for personalized content recommendations",
-      "Creator studio and video management dashboard",
+      "Real-time RTMP/HLS live streaming & adaptive video playback",
+      "AI-powered image & song search with personalized recommendation feeds",
+      "Dedicated micro-applications for creators, advertisers, and platform admins",
+      "Unified Express REST/WebSocket API gateway & FastAPI inference service",
     ],
     github: "https://github.com/kavyamodi889-commits/youtube",
     live: null,
@@ -310,6 +310,24 @@ export const education = [
 // ─── EXPERIENCE ────────────────────────────────────────────────────────────────
 export const experience = [
   {
+    id: "prazeon-ai",
+    role: "Software Engineer Intern — Web Application Development",
+    company: "Prazeon AI Pvt. Ltd.",
+    location: "Remote · Ahmedabad, Gujarat, India",
+    type: "Internship (6 Months)",
+    startDate: "December 2026",
+    endDate: "Present",
+    description:
+      "Working closely with the engineering team at Prazeon AI Pvt. Ltd. on company product development and continuous improvement of web-based software products.",
+    tech: ["Web Application Development", "React", "JavaScript", "Full-Stack", "Product Engineering"],
+    highlights: [
+      "Developing and enhancing production web-based products alongside the core engineering team",
+      "Contributing to full-stack feature delivery, UI/UX implementation, and clean maintainable code",
+      "Following enterprise software engineering standards, confidentiality, and agile delivery practices",
+    ],
+    website: "https://www.prazeonai.com",
+  },
+  {
     id: "pattern-llc",
     role: "Operating Executive",
     company: "Pattern LLC",
@@ -391,6 +409,14 @@ export const certifications = [
     issuer: "Anugrah Accounting, Bharuch",
     date: "2025",
     category: "Work Experience",
+  },
+  {
+    id: "cert-brainybeam-industrial",
+    name: "Certificate of Training — One Day Industrial Visit",
+    title: "Certificate of Training — One Day Industrial Visit",
+    issuer: "BrainyBeam Info-Tech Pvt. Ltd., Ahmedabad",
+    date: "Sep 2025",
+    category: "Industrial Training",
   },
 ];
 
