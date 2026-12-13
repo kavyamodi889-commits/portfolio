@@ -18,11 +18,17 @@ Kavya Modi is an Operating Executive at Pattern LLC and Semcom BCA Rank 1 Gold M
 - DevOps & Tools: Git, GitHub, Vercel, Netlify, Vite, Postman, Linux
 
 ## Featured Systems & Projects
-- Glovix Anand: Global education portal and IELTS intake engine with sub-second Netlify edge deployment.
-- Anugrah Accounting: High-integrity corporate accounting platform engineered for a Bharuch chartered advisory firm.
-- Rangila Resto: Interactive restaurant hospitality experience with dynamic reservations and cuisine discovery.
-- Pixel Plus Media: Creative agency motion showcase with fluid transitions and optimized split-bundles.
-- Enterprise Vault: Safety deposit locker matrix with role-based access control and immutable audit trails.
-- Laundry Operations: Point-of-sale and automated billing system with thermal invoice printing.
-- StreamVerse: Adaptive bitrate video streaming architecture powered by React 19 and FastAPI.
-- BizBot AI: Conversational sales lead intake platform with WhatsApp Cloud API integration.
+- [Kavya OS — Portfolio & Resume Studio](https://kavyamodi.vercel.app/): Interactive developer portfolio and live A4 Résumé Studio built with React, Vite, and GSAP ([GitHub](https://github.com/kavyamodi889-commits/portfolio)).
+- [BizBot AI — WhatsApp Business Automation](https://github.com/kavyamodi889-commits/whatsapp-automation): Intelligent WhatsApp Business automation, CRM lead intake, and ticketing assistant.
+- [StreamVerse — Video Streaming Platform](https://github.com/kavyamodi889-commits/youtube): Full-stack video streaming platform with adaptive playback and creator workflows.
+- [Anugrah Accounting Official Website](https://anugrah.gt.tc/): Production accounting & advisory platform built in PHP and MySQL ([GitHub](https://github.com/kavyamodi889-commits/anugrah-accounting)).
+- [Glovix — Anand Overseas](https://glovix.netlify.app/): Global education portal and IELTS intake engine deployed on Netlify.
+- [Rangila Resto](https://rangila-resto.vercel.app/): Interactive restaurant hospitality experience with dynamic reservations and cuisine discovery.
+- [Pixel Plus Media](https://pixelplusmedia.vercel.app/): Creative agency showcase with fluid motion transitions and responsive architecture.
+- Bank Locker Management System: Safety deposit locker matrix with role-based access control and audit trails.
+- Laundry Management System: Point-of-sale and automated billing system with invoice generation.
+
+## Résumé & Key Routes
+- Live Résumé Studio: https://kavyamodi.vercel.app/resume
+- Downloadable A4 PDF: https://kavyamodi.vercel.app/Kavya-Modi-Resume.pdf
+
