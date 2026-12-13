@@ -290,6 +290,50 @@ export const projects = [
     featured: true,
     year: 2026,
   },
+  {
+    id: "anand-broker",
+    title: "Anand Broker — AI Property Brokerage",
+    shortDescription:
+      "AI-powered real estate brokerage platform for Anand & Charutar featuring multi-filter property search, INR/USD currency toggle, AI Property Finder, WhatsApp Broker handoff, and Broker Login.",
+    description:
+      "Designed and deployed Anand Broker, a full-featured property discovery & brokerage web application for V.V. Nagar, Karamsad, and Anand. Includes multi-criteria search (location, property type, price range, bedrooms), INR/USD pricing toggle, site-visit scheduling, WhatsApp Broker integration, and a Broker Login portal on Vercel.",
+    tech: ["React", "Vite", "Tailwind CSS", "AI Property Finder", "Vercel"],
+    category: "Web Application",
+    status: "Active",
+    highlights: [
+      "AI Property Finder with instant multi-filter matching (Location, Type, Price, BHK)",
+      "Dual INR / USD currency switcher for local buyers and NRI investors",
+      "Site-visit scheduling, WhatsApp Broker handoff, and Broker Login portal",
+      "Production deployment on Vercel edge network",
+    ],
+    github: null,
+    live: "https://broker-umber.vercel.app/",
+    image: null,
+    featured: true,
+    year: 2026,
+  },
+  {
+    id: "inquiro-crm",
+    title: "Inquiro — Client Inquiry & CRM System",
+    shortDescription:
+      "Full-stack SaaS Client Inquiry & Management System with customer inquiry intake, secure admin authentication, KPI analytics, status workflow, and MySQL persistence.",
+    description:
+      "Built Inquiro, a production-style full-stack Client Inquiry & Management CRM (React, Node.js/Express, and MySQL). Features a customer service inquiry portal with validation, protected admin dashboard with real-time KPI statistics, search/status filtering, and secure CRUD lifecycle management.",
+    tech: ["React", "Node.js", "Express", "MySQL", "REST API"],
+    category: "Full-Stack Platform",
+    status: "Active",
+    highlights: [
+      "Full-stack React + Express + MySQL CRM architecture with relational persistence",
+      "Protected Admin Dashboard with live KPI counters, search, and status filtering",
+      "End-to-end inquiry lifecycle management (Pending, In Progress, Completed)",
+      "Clean SaaS UI with server-side validation and secure CRUD endpoints",
+    ],
+    github: "https://github.com/kavyamodi889-commits/inquiro-crm",
+    live: null,
+    image: null,
+    featured: true,
+    year: 2026,
+  },
 ];
 
 // ─── EDUCATION ─────────────────────────────────────────────────────────────────

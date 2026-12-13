@@ -18,6 +18,8 @@ Kavya Modi is an Operating Executive at Pattern LLC and Semcom BCA Rank 1 Gold M
 - DevOps & Tools: Git, GitHub, Vercel, Netlify, Vite, Postman, Linux
 
 ## Featured Systems & Projects
+- [Anand Broker — AI Property Brokerage](https://broker-umber.vercel.app/): AI-powered real estate brokerage platform with multi-filter property search, INR/USD currency toggle, and Broker Login.
+- [Inquiro — Client Inquiry & CRM System](https://github.com/kavyamodi889-commits/inquiro-crm): Full-stack SaaS Client Inquiry & Management System built with React, Node.js, Express, and MySQL.
 - [Kavya OS — Portfolio & Resume Studio](https://kavyamodi.vercel.app/): Interactive developer portfolio and live A4 Résumé Studio built with React, Vite, and GSAP ([GitHub](https://github.com/kavyamodi889-commits/portfolio)).
 - [BizBot AI — WhatsApp Business Automation](https://github.com/kavyamodi889-commits/whatsapp-automation): Intelligent WhatsApp Business automation, CRM lead intake, and ticketing assistant.
 - [AURA — Video Streaming & Content Platform](https://github.com/kavyamodi889-commits/youtube): Enterprise full-stack video streaming ecosystem with RTMP/HLS live playback, AI image & song search, and creator/admin portals.
