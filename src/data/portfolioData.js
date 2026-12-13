@@ -399,6 +399,48 @@ export const projects = [
     featured: false,
     year: 2025,
   },
+  {
+    id: "my-hisab",
+    title: "MY-HISAB — Collaborative Ledger System",
+    shortDescription:
+      "Collaborative digital hisab & expense ledger management system engineered in partnership with Naiya045 (Private GitHub Repository).",
+    description:
+      "MY-HISAB is a collaborative accounting and digital ledger management application developed with Naiya045, designed to streamline financial record-keeping and transaction tracking.",
+    tech: ["Ledger Management", "Team Collaboration", "GitHub"],
+    category: "Collaborative Software",
+    status: "Private Repo",
+    highlights: [
+      "Collaborative engineering repository with Naiya045 (Naiya045/MY-HISAB)",
+      "Structured digital hisab, expense tracking, and ledger workflows",
+      "Maintained in a private GitHub repository with version-controlled releases",
+    ],
+    github: "https://github.com/Naiya045/MY-HISAB",
+    live: null,
+    image: null,
+    featured: true,
+    year: 2026,
+  },
+  {
+    id: "prms-digital-management",
+    title: "PRMS — Digital Management System",
+    shortDescription:
+      "PRMS Digital Management System — centralized digital record, resource, and operational workflow management platform (Private GitHub Repository).",
+    description:
+      "Designed and developed the PRMS Digital Management System under kavyamodi889-commits to organize digital records, operational tracking, and structured management workflows.",
+    tech: ["Digital Management", "Workflow System", "GitHub"],
+    category: "Enterprise System",
+    status: "Private Repo",
+    highlights: [
+      "Hosted in private repository (kavyamodi889-commits/PRMS-Digital-Management-System)",
+      "Centralized digital record and operational workflow management",
+      "Structured modular architecture for reliable data administration",
+    ],
+    github: "https://github.com/kavyamodi889-commits/PRMS-Digital-Management-System",
+    live: null,
+    image: null,
+    featured: true,
+    year: 2026,
+  },
 ];
 
 // ─── EDUCATION ─────────────────────────────────────────────────────────────────
