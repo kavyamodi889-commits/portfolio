@@ -39,7 +39,7 @@ export default function IntroSequence({ onComplete }) {
     const duration = 1550
 
     const update = (now) => {
-      const elapsed = Math.max(0, now - startTime)
+      const elapsed = now - startTime
       const raw = Math.min(elapsed / duration, 1)
       // Smooth sine-cubic ease for luxury film cadence
       const ease = 1 - Math.pow(1 - raw, 3)
@@ -56,7 +56,7 @@ export default function IntroSequence({ onComplete }) {
         const tEnd = setTimeout(() => {
           setPhase('done')
           document.body.classList.remove('intro-active')
-          try { sessionStorage.setItem('km_intro_seen', '1') } catch {}
+          try { sessionStorage.setItem('km_intro_seen', '1') } catch { }
           onComplete?.()
         }, 720)
         timersRef.current.push(tEnd)
@@ -69,7 +69,7 @@ export default function IntroSequence({ onComplete }) {
     clearAllTimers()
     setPhase('done')
     document.body.classList.remove('intro-active')
-    try { sessionStorage.setItem('km_intro_seen', '1') } catch {}
+    try { sessionStorage.setItem('km_intro_seen', '1') } catch { }
     onComplete?.()
   }, [onComplete])
 

@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime   @default(now()) @db.Timestamptz(6)
+  auditLogs    AuditLog[]
+}
+
+model KnowledgeDocument {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  category  String
+  title     String
+  content   String
+  tags      String[]
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+}
+
+model Conversation {
+  id        String        @id @default(uuid())
+  sessionId String        @unique
+  language  String        @default("en")
+  createdAt DateTime      @default(now()) @db.Timestamptz(6)
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id             String       @id @default(uuid())
+  conversationId String
+  sender         String
+  text           String
+  createdAt      DateTime     @default(now()) @db.Timestamptz(6)
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+}
+
+model ContactInquiry {
+  id        String   @id @default(uuid())
+  ticketId  String   @unique
+  name      String
+  contact   String
+  category  String
+  message   String
+  source    String   @default("contact_form")
+  status    String   @default("NEW")
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([status])
+}
+
+model CertificateRecord {
+  id            String   @id @default(uuid())
+  title         String
+  issuer        String
+  issueDate     String
+  category      String
+  credentialUrl String?
+  featured      Boolean  @default(false)
+  createdAt     DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model AuditLog {
+  id        String     @id @default(uuid())
+  adminId   String?
+  action    String
+  details   String?
+  createdAt DateTime   @default(now()) @db.Timestamptz(6)
+  admin     AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+}

@@ -190,6 +190,17 @@ export default function KavyaConcierge() {
 
   const buildInquiryReceipt = (data) => {
     const ticketId = `KM-INQ-${Math.floor(1000 + Math.random() * 9000)}`
+    fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: data.name,
+        contact: data.contact,
+        category: data.service,
+        message: data.details,
+        source: 'kavya_ai_concierge',
+      }),
+    }).catch(() => {})
     const waBody = encodeURIComponent(
       `Hello Kavya,\n\nNew Inquiry (${ticketId}):\n• Name: ${data.name}\n• Contact: ${data.contact}\n• Service / Role: ${data.service}\n• Details: ${data.details}`
     )
@@ -410,8 +421,44 @@ export default function KavyaConcierge() {
       if (!overrideText) setInput('')
       setIsTyping(true)
 
-      setTimeout(() => {
-        const reply = resolveReply(textToSend)
+      setTimeout(async () => {
+        let reply = null
+        const lower = textToSend.toLowerCase()
+        const isLocalCommand =
+          Boolean(inquiryDraft) ||
+          /\b(replay|intro|film|loader|download cv|download resume|pdf|resume studio|inquir|hire|freelance|quote|book|schedule|submit)\b/.test(
+            lower
+          )
+
+        if (!isLocalCommand) {
+          try {
+            const apiRes = await fetch('/api/ai/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: textToSend,
+                language: lang,
+                history: messages.slice(-6),
+              }),
+            })
+            if (apiRes.ok) {
+              const payload = await apiRes.json()
+              if (payload?.reply) {
+                reply = {
+                  text: payload.reply,
+                  projectCards: payload.matchedProjects,
+                }
+              }
+            }
+          } catch {
+            // Seamless fallback to verified local RAG engine
+          }
+        }
+
+        if (!reply) {
+          reply = resolveReply(textToSend)
+        }
+
         const botMsg = {
           id: `b-${Date.now()}`,
           sender: 'bot',
@@ -424,9 +471,9 @@ export default function KavyaConcierge() {
         if (reply.autoAction) {
           setTimeout(() => executeAction(reply.autoAction), 450)
         }
-      }, 360)
+      }, 320)
     },
-    [input, isTyping, resolveReply, speakText, executeAction]
+    [input, isTyping, inquiryDraft, lang, messages, resolveReply, speakText, executeAction]
   )
 
   const toggleVoiceInput = () => {

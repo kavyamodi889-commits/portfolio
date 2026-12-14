@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import ScrollToTop from './components/Common/ScrollToTop'
 
 const ResumeStudio = lazy(() => import('./pages/ResumeStudio'))
+const AdminPortal = lazy(() => import('./pages/AdminPortal'))
 import IntroSequence from './components/Common/IntroSequence'
 import KavyaConcierge from './components/Common/KavyaConcierge'
 import CommandPalette from './components/Common/CommandPalette'
@@ -214,6 +215,14 @@ export default function App() {
           element={
             <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8F6F1' }} />}>
               <ResumeStudio />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8F6F1' }} />}>
+              <AdminPortal />
             </Suspense>
           }
         />
