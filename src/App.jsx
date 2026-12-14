@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar/Navbar'
 import Home from './pages/Home'
-import ResumeStudio from './pages/ResumeStudio'
 import ScrollToTop from './components/Common/ScrollToTop'
+
+const ResumeStudio = lazy(() => import('./pages/ResumeStudio'))
 import IntroSequence from './components/Common/IntroSequence'
 import KavyaConcierge from './components/Common/KavyaConcierge'
 import CommandPalette from './components/Common/CommandPalette'
@@ -200,8 +201,22 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/resume" element={<ResumeStudio />} />
-        <Route path="/resume-studio" element={<ResumeStudio />} />
+        <Route
+          path="/resume"
+          element={
+            <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8F6F1' }} />}>
+              <ResumeStudio />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/resume-studio"
+          element={
+            <Suspense fallback={<div style={{ minHeight: '100vh', background: '#F8F6F1' }} />}>
+              <ResumeStudio />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ScrollToTop />

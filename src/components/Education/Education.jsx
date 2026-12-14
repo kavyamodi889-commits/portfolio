@@ -211,6 +211,7 @@ export default function Education() {
   const [certSearch, setCertSearch] = useState('')
   const [certView, setCertView] = useState('grid') // 'grid' | 'timeline'
   const [selectedCert, setSelectedCert] = useState(null)
+  const [certZoom, setCertZoom] = useState(false)
   const containerRef = useRef(null)
 
   const hasExperience = experience.length > 0
@@ -724,9 +725,9 @@ export default function Education() {
               <div className="cert-section__header cert-section__header--split">
                 <div>
                   <span className="section-label">Verified Qualifications</span>
-                  <h3 className="cert-section__title">Certificates &amp; Achievements</h3>
+                  <h3 className="cert-section__title">Proof of Progress.</h3>
                   <p className="cert-section__sub">
-                    Search, filter, or switch to chronological timeline to inspect verified academic honors, AI, cybersecurity, Python, and training credentials.
+                    Recognition of curiosity, consistency and continuous learning — search, filter, or switch to chronological timeline to inspect verified credentials.
                   </p>
                 </div>
 
@@ -860,40 +861,70 @@ export default function Education() {
                 </div>
               )}
 
-              {selectedCert && (
-                <div
-                  className="cert-modal-backdrop"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="cert-modal-title"
-                  onClick={() => setSelectedCert(null)}
-                >
-                  <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
-                    <div className="cert-modal__header">
-                      <span className="cert-modal__badge font-mono">
-                        ✦ {selectedCert.badge} · {selectedCert.date}
-                      </span>
-                      <button
-                        type="button"
-                        className="cert-modal__close"
-                        onClick={() => setSelectedCert(null)}
-                        aria-label="Close credential details"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                    <span className="cert-modal__cat font-mono">{selectedCert.category}</span>
-                    <h4 id="cert-modal-title" className="cert-modal__title">{selectedCert.title}</h4>
-                    <p className="cert-modal__issuer">{selectedCert.issuer}</p>
-                    <div className="cert-modal__divider" />
-                    <p className="cert-modal__summary">{selectedCert.summary}</p>
-                    <div className="cert-modal__meta font-mono">
-                      <span>HOLDER: KAVYA MODI</span>
-                      <span>STATUS: AUTHENTICATED</span>
+              {selectedCert && (() => {
+                const currentIdx = filteredCreds.findIndex((c) => c.id === selectedCert.id)
+                const goPrev = () => {
+                  if (filteredCreds.length <= 1) return
+                  const prevIdx = currentIdx > 0 ? currentIdx - 1 : filteredCreds.length - 1
+                  setSelectedCert(filteredCreds[prevIdx])
+                }
+                const goNext = () => {
+                  if (filteredCreds.length <= 1) return
+                  const nextIdx = currentIdx < filteredCreds.length - 1 ? currentIdx + 1 : 0
+                  setSelectedCert(filteredCreds[nextIdx])
+                }
+                return (
+                  <div
+                    className="cert-modal-backdrop"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="cert-modal-title"
+                    onClick={() => { setSelectedCert(null); setCertZoom(false) }}
+                  >
+                    <div
+                      className={`cert-modal ${certZoom ? 'cert-modal--zoom' : ''}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="cert-modal__header">
+                        <span className="cert-modal__badge font-mono">
+                          ✦ {selectedCert.badge} · {selectedCert.date}
+                        </span>
+                        <div className="cert-modal__actions">
+                          <button
+                            type="button"
+                            className="cert-modal__tool"
+                            onClick={() => setCertZoom((z) => !z)}
+                            aria-label={certZoom ? 'Reset zoom' : 'Zoom credential'}
+                          >
+                            {certZoom ? '1×' : 'Zoom +'}
+                          </button>
+                          <button
+                            type="button"
+                            className="cert-modal__close"
+                            onClick={() => { setSelectedCert(null); setCertZoom(false) }}
+                            aria-label="Close credential details"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                      <span className="cert-modal__cat font-mono">{selectedCert.category}</span>
+                      <h4 id="cert-modal-title" className="cert-modal__title">{selectedCert.title}</h4>
+                      <p className="cert-modal__issuer">{selectedCert.issuer}</p>
+                      <div className="cert-modal__divider" />
+                      <p className="cert-modal__summary">{selectedCert.summary}</p>
+                      <div className="cert-modal__meta font-mono">
+                        <span>HOLDER: KAVYA MODI</span>
+                        <div className="cert-modal__nav">
+                          <button type="button" className="cert-modal__nav-btn" onClick={goPrev}>← Prev</button>
+                          <span>{currentIdx + 1}/{filteredCreds.length}</span>
+                          <button type="button" className="cert-modal__nav-btn" onClick={goNext}>Next →</button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )
+              })()}
             </div>
           )
         })()}
