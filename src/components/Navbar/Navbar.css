@@ -61,7 +61,7 @@ body.intro-active .navbar {
   font-family: var(--font-sans);
   font-weight: 800;
   font-size: 13px;
-  color: #ffffff;
+  color: #29252D;
   box-shadow: 0 4px 14px rgba(74, 101, 123, 0.35);
 }
 
@@ -153,7 +153,7 @@ body.intro-active .navbar {
   padding: 8px 18px;
   border-radius: var(--r-full);
   background: var(--charcoal);
-  color: #ffffff;
+  color: #29252D;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
@@ -262,7 +262,7 @@ body.intro-active .navbar {
 
 .navbar__quick-pill--primary {
   background: var(--violet);
-  color: #ffffff;
+  color: #29252D;
   border-color: var(--violet);
 }
 

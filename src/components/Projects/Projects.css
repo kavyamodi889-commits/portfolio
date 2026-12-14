@@ -76,7 +76,7 @@
   padding: 6px 16px;
   margin-bottom: 16px;
 }
-.badge-spark { color: #5b738b; font-size: 10px; }
+.badge-spark { color: #B9A6D8; font-size: 10px; }
 
 /* ════════════════════════════════════════════════════════════════
    FILTER PILLS — "My Visual Diary" Tab Row
@@ -110,7 +110,7 @@
   border-radius: 100px;
   border: 1.5px solid rgba(255,255,255,0.1);
   background: rgba(255,255,255,0.04);
-  color: #94a3b8;
+  color: #77717A;
   font-family: var(--font-sans, sans-serif);
   font-size: 13.5px;
   font-weight: 500;
@@ -121,16 +121,17 @@
 }
 .pf-tab:hover {
   border-color: rgba(255,255,255,0.25);
-  color: #e2e8f0;
+  color: #4A444F;
   background: rgba(255,255,255,0.07);
   transform: translateY(-1px);
 }
 .pf-tab--active {
-  background: #0f172a;
+  background: #29252D;
+  color: #F8F6F1 !important;
   border-color: transparent;
-  color: #ffffff;
+  color: #29252D;
   font-weight: 600;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+  box-shadow: 0 2px 16px rgba(41, 37, 45, 0.12);
 }
 
 /* Pill count badge */
@@ -210,7 +211,7 @@
   z-index: 10;
   pointer-events: auto;
   box-shadow:
-    0 40px 80px rgba(0,0,0,0.8),
+    0 40px 80px rgba(41, 37, 45, 0.12),
     0 0 0 1px rgba(255,255,255,0.08),
     0 0 60px var(--card-theme, rgba(99,102,241,0.25));
   filter: none;
@@ -224,7 +225,7 @@
   z-index: 5;
   pointer-events: auto;
   filter: brightness(0.65) saturate(0.7);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  box-shadow: 0 20px 50px rgba(41, 37, 45, 0.12);
 }
 .gallery-card--left:hover {
   opacity: 0.8;
@@ -238,7 +239,7 @@
   z-index: 5;
   pointer-events: auto;
   filter: brightness(0.65) saturate(0.7);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  box-shadow: 0 20px 50px rgba(41, 37, 45, 0.12);
 }
 .gallery-card--right:hover {
   opacity: 0.8;
@@ -252,7 +253,7 @@
   display: flex;
   flex-direction: column;
   padding: 24px;
-  background: linear-gradient(160deg, #0e1117 0%, #0b0d14 60%, #0a0c12 100%);
+  background: linear-gradient(160deg, #FFFFFF 0%, #FAF8F4 60%, #F0ECF6 100%);
   overflow: hidden;
   gap: 14px;
 }
@@ -277,8 +278,8 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: rgba(0,0,0,0.45);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: #F8F6F1;
+  border-bottom: 1px solid #E8E3DA;
   flex-shrink: 0;
 }
 
@@ -360,7 +361,7 @@
 .gallery-card__title {
   font-size: clamp(15px, 1.5vw, 18px);
   font-weight: 700;
-  color: #ffffff;
+  color: #29252D;
   line-height: 1.3;
   letter-spacing: -0.01em;
   margin: 0;
@@ -381,7 +382,7 @@
   border-radius: 8px;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.08);
-  color: #94a3b8;
+  color: #77717A;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -389,7 +390,7 @@
 }
 .gallery-action-btn:hover {
   background: rgba(255,255,255,0.12);
-  color: #ffffff;
+  color: #29252D;
   border-color: rgba(255,255,255,0.18);
   transform: translateY(-1px);
 }
@@ -405,7 +406,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.07em;
-  color: #94a3b8;
+  color: #77717A;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 100px;
@@ -516,7 +517,7 @@
   text-transform: uppercase;
   color: #475569;
 }
-.gallery-footer__spark { color: #5b738b; font-size: 11px; }
+.gallery-footer__spark { color: #B9A6D8; font-size: 11px; }
 
 /* ── Floating Hologram Chip (absolute, top-right) ── */
 .gallery-card__chip {
@@ -526,14 +527,14 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  background: rgba(8,10,18,0.88);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid #E8E3DA;
   border-radius: 12px;
   padding: 7px 10px;
   z-index: 5;
   pointer-events: none;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  box-shadow: 0 8px 24px rgba(41, 37, 45, 0.12);
   min-width: 110px;
 }
 .gallery-chip__dot {
@@ -551,7 +552,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 10px;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #4A444F;
   letter-spacing: 0.03em;
   line-height: 1;
 }
@@ -570,7 +571,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(7,8,10,0.35);
+  background: rgba(248, 246, 241, 0.72);
   backdrop-filter: blur(1px);
   border-radius: 24px;
   pointer-events: none;
@@ -588,7 +589,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.85);
-  background: rgba(0,0,0,0.55);
+  background: rgba(41, 37, 45, 0.12);
   padding: 8px 18px;
   border-radius: 100px;
   border: 1px solid rgba(255,255,255,0.12);
@@ -613,7 +614,7 @@
   border: 1.5px solid rgba(255,255,255,0.15);
   background: rgba(255,255,255,0.05);
   backdrop-filter: blur(10px);
-  color: #94a3b8;
+  color: #77717A;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -624,9 +625,9 @@
 .gallery-nav-btn:hover {
   background: rgba(255,255,255,0.12);
   border-color: rgba(255,255,255,0.3);
-  color: #ffffff;
+  color: #29252D;
   transform: scale(1.1);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  box-shadow: 0 8px 24px rgba(41, 37, 45, 0.12);
 }
 .gallery-nav-btn:active {
   transform: scale(0.94);
@@ -644,11 +645,11 @@
   font-family: var(--font-mono, monospace);
   font-size: 13px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #77717A;
   min-width: 20px;
   text-align: center;
 }
-.gallery-progress__curr { color: #e2e8f0; }
+.gallery-progress__curr { color: #4A444F; }
 
 .gallery-progress__bar {
   width: 80px;
@@ -710,7 +711,7 @@
    ════════════════════════════════════════════════════════════════ */
 .telemetry-console {
   margin-top: 48px;
-  background: rgba(10,12,20,0.8);
+  background: #FFFFFF;
   border: 1px solid rgba(255,255,255,0.07);
   border-radius: 20px;
   overflow: hidden;
@@ -731,7 +732,7 @@
   justify-content: space-between;
   padding: 14px 24px;
   border-bottom: 1px solid rgba(255,255,255,0.06);
-  background: rgba(0,0,0,0.25);
+  background: #F0ECE5;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -803,25 +804,25 @@
 /* ── Telemetry Console Typography & Pills (Synced with Projects.jsx) ── */
 .telemetry-console {
   margin-top: 44px;
-  background: rgba(18, 20, 31, 0.92);
+  background: #FFFFFF;
   border: 1px solid rgba(124, 147, 166, 0.2);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 60px rgba(41, 37, 45, 0.12);
 }
 
 .telemetry__title {
   font-family: var(--font-sans);
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.025em;
   margin: 22px 24px 8px;
 }
 
 .telemetry__desc {
   font-size: 0.95rem;
-  color: #cbd5e1;
+  color: #77717A;
   line-height: 1.65;
   margin: 0 24px 20px;
   max-width: 820px;
@@ -855,7 +856,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #7c93a6;
+  color: #77717A;
 }
 
 .telemetry__specs-list {
@@ -876,7 +877,7 @@
 
 .telemetry__icon-chip {
   font-size: 11px;
-  color: #e2e8f0;
+  color: #4A444F;
   background: rgba(74, 101, 123, 0.14);
   border: 1px solid rgba(124, 147, 166, 0.25);
   border-radius: 999px;
@@ -893,7 +894,7 @@
 .telemetry__tech-pill {
   font-size: 11.5px;
   font-weight: 600;
-  color: #c4a469;
+  color: #C6A66B;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -906,13 +907,13 @@
 
 .telemetry__btn--gh {
   background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  color: #29252D;
   border-color: rgba(255, 255, 255, 0.16);
 }
 .telemetry__btn--gh:hover {
   background: rgba(74, 101, 123, 0.2);
-  border-color: #7c93a6;
-  color: #ffffff;
+  border-color: #77717A;
+  color: #29252D;
   transform: translateY(-1px);
 }
 
@@ -926,7 +927,7 @@
 
 .blueprint-node {
   flex: 1 1 180px;
-  background: rgba(15, 16, 23, 0.8);
+  background: rgba(41, 37, 45, 0.08);
   border: 1px solid rgba(124, 147, 166, 0.22);
   border-radius: 14px;
   padding: 14px 16px;
@@ -937,24 +938,24 @@
 
 .blueprint-node__step {
   font-size: 10px;
-  color: #7c93a6;
+  color: #77717A;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .blueprint-node__title {
   font-size: 14px;
-  color: #ffffff;
+  color: #29252D;
   font-weight: 800;
 }
 
 .blueprint-node__sub {
   font-size: 12px;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .blueprint-arrow {
-  color: #7c93a6;
+  color: #77717A;
   font-size: 18px;
   font-weight: 800;
 }
@@ -965,7 +966,7 @@
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  color: #77717A;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -974,8 +975,8 @@
 .gallery-autoplay-btn:hover,
 .gallery-autoplay-btn--active {
   background: rgba(74, 101, 123, 0.24);
-  border-color: #7c93a6;
-  color: #ffffff;
+  border-color: #77717A;
+  color: #29252D;
 }
 
 /* ── Quick-Switch Thumbnail Rail ── */
@@ -996,13 +997,13 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .project-rail__count {
   font-size: 11px;
   font-weight: 700;
-  color: #c4a469;
+  color: #C6A66B;
   background: rgba(74, 101, 123, 0.16);
   border: 1px solid rgba(124, 147, 166, 0.25);
   padding: 3px 10px;
@@ -1017,7 +1018,7 @@
 
 .project-rail__card {
   position: relative;
-  background: rgba(20, 22, 34, 0.86);
+  background: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 16px;
@@ -1028,18 +1029,18 @@
   gap: 6px;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
-  color: #ffffff;
+  color: #29252D;
 }
 
 .project-rail__card:hover {
   transform: translateY(-3px);
   border-color: rgba(124, 147, 166, 0.45);
-  background: rgba(26, 29, 44, 0.96);
+  background: #F0ECF6;
 }
 
 .project-rail__card--active {
   background: rgba(74, 101, 123, 0.14);
-  border-color: var(--card-accent, #5b738b);
+  border-color: var(--card-accent, #B9A6D8);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
@@ -1053,7 +1054,7 @@
 .rail-card__num {
   font-size: 11px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .rail-card__status {
@@ -1063,7 +1064,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  color: #cbd5e1;
+  color: #77717A;
 }
 
 .rail-card__status--live {
@@ -1075,14 +1076,14 @@
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #29252D;
   line-height: 1.3;
   margin: 2px 0 0;
 }
 
 .rail-card__category {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #77717A;
   margin: 0;
 }
 
@@ -1094,7 +1095,7 @@
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 11px;
-  color: #c4a469;
+  color: #C6A66B;
 }
 
 .rail-card__active-beam {
@@ -1103,7 +1104,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--card-accent, #5b738b);
+  background: var(--card-accent, #B9A6D8);
 }
 
 /* ── Count Bar ── */
@@ -1116,17 +1117,17 @@
 
 .projects__count-text {
   font-size: 12.5px;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .projects__count-text strong {
-  color: #ffffff;
+  color: #29252D;
 }
 
 .projects__count-line {
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #5b738b, #c4a469);
+  background: linear-gradient(90deg, #B9A6D8, #C6A66B);
   transition: width 0.35s ease;
 }
 
@@ -1162,7 +1163,7 @@
 .telemetry__project-title {
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0 0 8px;
@@ -1210,9 +1211,9 @@
   position: relative;
   bottom: -1px;
 }
-.telemetry__tab-btn:hover { color: #94a3b8; }
+.telemetry__tab-btn:hover { color: #77717A; }
 .telemetry__tab-btn--active {
-  color: #e2e8f0;
+  color: #4A444F;
   border-bottom-color: currentColor;
 }
 
@@ -1269,7 +1270,7 @@
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: #94a3b8;
+  color: #77717A;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.09);
   border-radius: 6px;
@@ -1298,7 +1299,7 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: #e2e8f0;
+  color: #4A444F;
 }
 .telemetry__metric-lbl {
   font-family: var(--font-mono, monospace);
@@ -1334,7 +1335,7 @@
 .telemetry__btn--primary {
   background: #ffffff;
   color: #0a0c12;
-  border-color: #ffffff;
+  border-color: #29252D;
 }
 .telemetry__btn--primary:hover {
   background: #e2e8f0;
@@ -1343,12 +1344,12 @@
 }
 .telemetry__btn--ghost {
   background: rgba(255,255,255,0.04);
-  color: #94a3b8;
+  color: #77717A;
   border-color: rgba(255,255,255,0.1);
 }
 .telemetry__btn--ghost:hover {
   background: rgba(255,255,255,0.09);
-  color: #e2e8f0;
+  color: #4A444F;
   border-color: rgba(255,255,255,0.22);
   transform: translateY(-1px);
 }

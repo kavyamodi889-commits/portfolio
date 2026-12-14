@@ -1,5 +1,7 @@
 /* ════════════════════════════════════════════════════════════════
-   KAVYA AI CONCIERGE — LUXURY IVORY, SLATE NAVY & CHAMPAGNE GOLD
+   KAVYA AI CONCIERGE — LUXURY LIGHT THEME
+   Ivory White (#F8F6F1), White (#FFFFFF), Soft Lavender (#B9A6D8),
+   Muted Gold (#C6A66B) & Deep Plum Ink (#29252D)
    ════════════════════════════════════════════════════════════════ */
 
 .concierge-root {
@@ -15,12 +17,12 @@
   gap: 9px;
   padding: 11px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1f2d3a 0%, #2d3b48 100%);
-  color: #f5f2ec;
-  border: 1px solid rgba(196, 164, 105, 0.45);
-  box-shadow: 0 14px 34px rgba(15, 23, 32, 0.28), 0 0 0 1px rgba(196, 164, 105, 0.15);
+  background: #FFFFFF;
+  color: #29252D;
+  border: 1px solid #E8E3DA;
+  box-shadow: 0 12px 30px rgba(41, 37, 45, 0.12), 0 0 0 1px rgba(198, 166, 107, 0.25);
   cursor: pointer;
-  font-family: var(--font-sans);
+  font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 13px;
   font-weight: 700;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -28,24 +30,25 @@
 
 .concierge-launcher:hover {
   transform: translateY(-2px);
-  border-color: #c4a469;
-  box-shadow: 0 18px 40px rgba(15, 23, 32, 0.35);
+  border-color: #C6A66B;
+  background: #FAF8F4;
+  box-shadow: 0 16px 36px rgba(41, 37, 45, 0.16);
 }
 
 .concierge-launcher__pulse {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #c4a469;
-  box-shadow: 0 0 0 3px rgba(196, 164, 105, 0.28);
+  background: #8E76B8;
+  box-shadow: 0 0 0 3px rgba(185, 166, 216, 0.35);
 }
 
 .concierge-launcher__kbd {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #e6dec8;
+  background: #F0ECE5;
+  color: #77717A;
 }
 
 /* ── Panel ── */
@@ -53,12 +56,12 @@
   position: fixed;
   bottom: 78px;
   left: clamp(14px, 3vw, 28px);
-  width: min(400px, calc(100vw - 28px));
-  height: min(600px, calc(100vh - 108px));
-  background: #faf8f4;
-  border: 1px solid #d5c7b6;
+  width: min(410px, calc(100vw - 28px));
+  height: min(610px, calc(100vh - 108px));
+  background: #FFFFFF;
+  border: 1px solid #E8E3DA;
   border-radius: 22px;
-  box-shadow: 0 28px 70px rgba(15, 23, 32, 0.32), 0 0 0 1px rgba(196, 164, 105, 0.2);
+  box-shadow: 0 28px 70px rgba(41, 37, 45, 0.16), 0 0 0 1px rgba(198, 166, 107, 0.22);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -72,49 +75,52 @@
 
 /* ── Header ── */
 .concierge-header {
-  background: linear-gradient(135deg, #1f2d3a 0%, #2d3b48 100%);
-  color: #f5f2ec;
-  padding: 14px 16px;
-  border-bottom: 2px solid #c4a469;
+  background: linear-gradient(135deg, #F8F6F1 0%, #F0ECF6 100%);
+  color: #29252D;
+  padding: 13px 15px;
+  border-bottom: 1px solid #E8E3DA;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .concierge-header__id {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .concierge-avatar {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(196, 164, 105, 0.16);
-  border: 1px solid #c4a469;
-  color: #e6dec8;
+  background: #FFFFFF;
+  border: 1px solid #C6A66B;
+  color: #29252D;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-weight: 700;
   font-size: 13px;
+  flex-shrink: 0;
 }
 
 .concierge-title {
   margin: 0;
   font-size: 14px;
-  font-weight: 800;
-  color: #ffffff;
-  font-family: var(--font-sans);
+  font-weight: 700;
+  color: #29252D;
+  font-family: var(--font-display, 'Playfair Display', serif);
 }
 
 .concierge-status {
   margin: 2px 0 0;
-  font-size: 9.5px;
+  font-size: 9px;
   letter-spacing: 0.08em;
-  color: #e6dec8;
+  color: #77717A;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -124,23 +130,49 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c4a469;
+  background: #C6A66B;
 }
 
 .concierge-header__tools {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.concierge-lang-group {
+  display: inline-flex;
+  background: #FFFFFF;
+  border: 1px solid #E8E3DA;
+  border-radius: 999px;
+  padding: 2px;
+  margin-right: 2px;
+}
+
+.concierge-lang-btn {
+  border: none;
+  background: transparent;
+  color: #77717A;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.concierge-lang-btn--active {
+  background: #29252D;
+  color: #F8F6F1;
 }
 
 .concierge-tool-btn {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e6dec8;
-  font-size: 12px;
+  border: 1px solid #E8E3DA;
+  background: #FFFFFF;
+  color: #29252D;
+  font-size: 11px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -150,9 +182,8 @@
 
 .concierge-tool-btn:hover,
 .concierge-tool-btn--active {
-  background: #4a657b;
-  border-color: #c4a469;
-  color: #ffffff;
+  background: #F0ECF6;
+  border-color: #B9A6D8;
 }
 
 /* ── Messages ── */
@@ -163,7 +194,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #f5f2ec;
+  background: #F8F6F1;
 }
 
 .concierge-msg {
@@ -186,21 +217,21 @@
   padding: 10px 13px;
   border-radius: 14px;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.52;
 }
 
 .concierge-msg--user .concierge-bubble {
-  background: #1f2d3a;
-  color: #f5f2ec;
+  background: #29252D;
+  color: #F8F6F1;
   border-bottom-right-radius: 4px;
 }
 
 .concierge-msg--bot .concierge-bubble {
-  background: #ffffff;
-  color: #1f2d3a;
-  border: 1px solid #e6dec8;
+  background: #FFFFFF;
+  color: #29252D;
+  border: 1px solid #E8E3DA;
   border-bottom-left-radius: 4px;
-  box-shadow: 0 4px 12px rgba(31, 45, 58, 0.04);
+  box-shadow: 0 4px 12px rgba(41, 37, 45, 0.04);
 }
 
 .concierge-text p {
@@ -213,7 +244,7 @@
 
 .concierge-time {
   font-size: 9.5px;
-  color: #7c8a97;
+  color: #77717A;
   margin-top: 3px;
 }
 
@@ -226,9 +257,9 @@
 }
 
 .concierge-proj-card {
-  background: #faf8f4;
-  border: 1px solid #dfd7c8;
-  border-left: 3px solid #4a657b;
+  background: #F8F6F1;
+  border: 1px solid #E8E3DA;
+  border-left: 3px solid #B9A6D8;
   border-radius: 10px;
   padding: 9px 10px;
 }
@@ -243,18 +274,19 @@
 .concierge-proj-card__title {
   font-weight: 700;
   font-size: 12px;
-  color: #1f2d3a;
+  color: #29252D;
 }
 
 .concierge-proj-card__year {
   font-size: 10px;
-  color: #8c7347;
+  color: #C6A66B;
+  font-weight: 700;
 }
 
 .concierge-proj-card__desc {
   margin: 3px 0 6px;
   font-size: 11px;
-  color: #4a5968;
+  color: #77717A;
   line-height: 1.4;
 }
 
@@ -266,7 +298,7 @@
 .concierge-proj-link {
   font-size: 11px;
   font-weight: 700;
-  color: #4a657b;
+  color: #6F5899;
   text-decoration: none;
 }
 
@@ -277,8 +309,8 @@
 /* ── Inquiry Receipt ── */
 .concierge-receipt {
   margin-top: 10px;
-  background: #faf8f4;
-  border: 1px solid #c4a469;
+  background: #FAF8F4;
+  border: 1px solid #C6A66B;
   border-radius: 12px;
   padding: 10px;
 }
@@ -288,15 +320,15 @@
   justify-content: space-between;
   font-size: 10px;
   font-weight: 700;
-  color: #4a657b;
+  color: #6F5899;
   padding-bottom: 6px;
-  border-bottom: 1px dashed #d5c7b6;
+  border-bottom: 1px dashed #E8E3DA;
   margin-bottom: 6px;
 }
 
 .concierge-receipt__rows {
   font-size: 11.5px;
-  color: #1f2d3a;
+  color: #29252D;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -319,14 +351,14 @@
 }
 
 .concierge-dispatch--wa {
-  background: #1f2d3a;
-  color: #f5f2ec;
+  background: #29252D;
+  color: #F8F6F1;
 }
 
 .concierge-dispatch--mail {
-  background: #efeae1;
-  color: #1f2d3a;
-  border: 1px solid #d5c7b6;
+  background: #F0ECF6;
+  color: #29252D;
+  border: 1px solid #B9A6D8;
 }
 
 /* ── Action Chips ── */
@@ -340,9 +372,9 @@
 .concierge-action-chip {
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid #d5c7b6;
-  background: #efeae1;
-  color: #1f2d3a;
+  border: 1px solid #E8E3DA;
+  background: #F0ECF6;
+  color: #29252D;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -350,9 +382,9 @@
 }
 
 .concierge-action-chip:hover {
-  background: #4a657b;
-  border-color: #4a657b;
-  color: #ffffff;
+  background: #29252D;
+  border-color: #29252D;
+  color: #F8F6F1;
 }
 
 /* ── Typing Dots ── */
@@ -367,7 +399,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a657b;
+  background: #8E76B8;
   animation: conciergeBounce 1.1s infinite ease-in-out;
 }
 
@@ -385,8 +417,8 @@
   gap: 6px;
   padding: 8px 12px;
   overflow-x: auto;
-  background: #faf8f4;
-  border-top: 1px solid #e6dec8;
+  background: #FFFFFF;
+  border-top: 1px solid #E8E3DA;
   scrollbar-width: none;
 }
 
@@ -398,9 +430,9 @@
   white-space: nowrap;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid #d5c7b6;
-  background: #ffffff;
-  color: #2d3b48;
+  border: 1px solid #E8E3DA;
+  background: #F8F6F1;
+  color: #29252D;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -408,8 +440,8 @@
 }
 
 .concierge-quick-chip:hover {
-  border-color: #4a657b;
-  background: #efeae1;
+  border-color: #B9A6D8;
+  background: #F0ECF6;
 }
 
 /* ── Input Bar ── */
@@ -418,16 +450,16 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: #ffffff;
-  border-top: 1px solid #e6dec8;
+  background: #FFFFFF;
+  border-top: 1px solid #E8E3DA;
 }
 
 .concierge-mic-btn {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid #d5c7b6;
-  background: #faf8f4;
+  border: 1px solid #E8E3DA;
+  background: #F8F6F1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -436,8 +468,8 @@
 }
 
 .concierge-mic-btn--active {
-  background: #4a657b;
-  border-color: #c4a469;
+  background: #F0ECF6;
+  border-color: #8E76B8;
 }
 
 .concierge-input {
@@ -445,7 +477,7 @@
   border: none;
   outline: none;
   font-size: 13px;
-  color: #1f2d3a;
+  color: #29252D;
   background: transparent;
   min-width: 0;
 }
@@ -455,8 +487,8 @@
   height: 34px;
   border-radius: 50%;
   border: none;
-  background: #1f2d3a;
-  color: #f5f2ec;
+  background: #29252D;
+  color: #F8F6F1;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
@@ -468,7 +500,7 @@
 }
 
 .concierge-send-btn:hover:not(:disabled) {
-  background: #4a657b;
+  background: #6F5899;
 }
 
 .concierge-send-btn:disabled {

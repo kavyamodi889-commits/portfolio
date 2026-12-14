@@ -8,6 +8,7 @@ import ResumeStudio from './pages/ResumeStudio'
 import ScrollToTop from './components/Common/ScrollToTop'
 import IntroSequence from './components/Common/IntroSequence'
 import KavyaConcierge from './components/Common/KavyaConcierge'
+import CommandPalette from './components/Common/CommandPalette'
 import './index.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -205,6 +206,7 @@ export default function App() {
       </Routes>
       <ScrollToTop />
       <KavyaConcierge />
+      <CommandPalette />
     </BrowserRouter>
   )
 }

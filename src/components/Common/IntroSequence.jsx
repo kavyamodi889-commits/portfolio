@@ -39,7 +39,7 @@ export default function IntroSequence({ onComplete }) {
     const duration = 1550
 
     const update = (now) => {
-      const elapsed = now - startTime
+      const elapsed = Math.max(0, now - startTime)
       const raw = Math.min(elapsed / duration, 1)
       // Smooth sine-cubic ease for luxury film cadence
       const ease = 1 - Math.pow(1 - raw, 3)
@@ -140,7 +140,7 @@ export default function IntroSequence({ onComplete }) {
 
       {/* ── Monumental Editorial Watermark ── */}
       <div className="intro-screen__watermark" aria-hidden="true">
-        <span>KAVYA MODI</span>
+        <span>KAVYA OS</span>
       </div>
 
       {/* ── Central Luxury Cinema Frame ── */}

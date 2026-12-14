@@ -4,85 +4,89 @@
    Split-Screen & Professional Developer Portfolio References.
    ════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  /* ── Light Surfaces (Warm Ivory / Alabaster) ── */
-  --ivory:            #f5f2ec;
-  --ivory-alt:        #efeae1;
-  --surface-light:    #ffffff;
-  --surface-tint:     #f0f4f7;
+  /* ── Luxury Light Surfaces ── */
+  --ivory:            #F8F6F1;
+  --ivory-alt:        #F0ECE5;
+  --surface-light:    #FFFFFF;
+  --surface-tint:     #F0ECF6;
+  --champagne:        #E9E1D5;
 
-  /* ── Dark Surfaces (Deep Charcoal / Obsidian) ── */
-  --charcoal:         #1f2d3a;
-  --charcoal-2:       #283949;
-  --charcoal-card:    rgba(24, 26, 39, 0.86);
+  /* ── Secondary Light Alternating Surfaces (Replaces Dark Charcoal) ── */
+  --charcoal:         #F0ECE5;
+  --charcoal-2:       #E9E1D5;
+  --charcoal-card:    #FFFFFF;
 
-  /* ── Brand Accents (Lavender & Violet) ── */
-  --violet:           #4a657b;
-  --violet-bright:    #5b738b;
-  --violet-deep:      #2d3b48;
-  --lavender:         #c4a469;
-  --lavender-soft:    #e6dec8;
-  --lavender-subtle:  rgba(74, 101, 123, 0.08);
-  --lavender-border:  rgba(74, 101, 123, 0.24);
-  --violet-glow:      rgba(74, 101, 123, 0.28);
+  /* ── Brand Accents (Soft Lavender & Muted Gold) ── */
+  --violet:           #8E76B8;
+  --violet-bright:    #B9A6D8;
+  --violet-deep:      #6F5899;
+  --lavender:         #B9A6D8;
+  --gold:             #C6A66B;
+  --lavender-soft:    #F0ECF6;
+  --lavender-subtle:  rgba(185, 166, 216, 0.16);
+  --lavender-border:  rgba(185, 166, 216, 0.45);
+  --violet-glow:      rgba(185, 166, 216, 0.25);
 
-  /* ── Ink & Text Tokens ── */
-  --ink:              #111827;
-  --ink-2:            #374151;
-  --ink-3:            #4b5563;
-  --text-light:       #ffffff;
-  --text-light-2:     #e2e8f0;
-  --text-light-3:     #94a3b8;
+  /* ── Ink & Text Tokens (Luxury Light Contrast) ── */
+  --ink:              #29252D;
+  --ink-2:            #4A444F;
+  --ink-3:            #77717A;
+  --text-light:       #29252D;
+  --text-light-2:     #4A444F;
+  --text-light-3:     #77717A;
 
   /* ── Borders & Shadows ── */
-  --border-light:     rgba(17, 24, 39, 0.08);
-  --border-dark:      rgba(255, 255, 255, 0.1);
-  --shadow-light-sm:  0 2px 10px rgba(17, 24, 39, 0.04);
-  --shadow-light-md:  0 12px 32px -8px rgba(17, 24, 39, 0.08);
-  --shadow-light-lg:  0 24px 56px -12px rgba(17, 24, 39, 0.12);
-  --shadow-violet:    0 12px 32px -6px rgba(74, 101, 123, 0.35);
-  --shadow-dark-lg:   0 24px 60px rgba(0, 0, 0, 0.55);
+  --border-light:     #E8E3DA;
+  --border-dark:      #E8E3DA;
+  --shadow-light-sm:  0 2px 12px rgba(41, 37, 45, 0.04);
+  --shadow-light-md:  0 12px 32px -8px rgba(41, 37, 45, 0.07);
+  --shadow-light-lg:  0 24px 56px -12px rgba(41, 37, 45, 0.1);
+  --shadow-violet:    0 10px 28px -6px rgba(142, 118, 184, 0.28);
+  --shadow-dark-lg:   0 20px 44px rgba(41, 37, 45, 0.09);
 
-  /* ── Legacy Compatibility Tokens (for Resume Studio & shared components) ── */
-  --bg:               #1f2d3a;
-  --bg-alt:           #283949;
-  --surface:          rgba(24, 26, 39, 0.86);
-  --surface-2:        #1b1e2e;
-  --surface-solid:    #141622;
-  --border:           rgba(74, 101, 123, 0.24);
-  --border-subtle:    rgba(255, 255, 255, 0.08);
-  --border-2:         rgba(255, 255, 255, 0.1);
-  --solar:            #4a657b;
-  --solar-amber:      #7c93a6;
-  --solar-light:      rgba(74, 101, 123, 0.14);
-  --emerald:          #10b981;
-  --cyan:             #06b6d4;
-  --text:             #ffffff;
-  --text-2:           #e2e8f0;
-  --text-3:           #94a3b8;
-  --text-4:           #94a3b8;
+  /* ── Legacy Compatibility Tokens (Unified to Luxury Light) ── */
+  --bg:               #F8F6F1;
+  --bg-alt:           #F0ECE5;
+  --surface:          #FFFFFF;
+  --surface-2:        #FAF8F4;
+  --surface-solid:    #FFFFFF;
+  --border:           #E8E3DA;
+  --border-subtle:    #E8E3DA;
+  --border-2:         #E8E3DA;
+  --solar:            #8E76B8;
+  --solar-amber:      #C6A66B;
+  --solar-light:      #F0ECF6;
+  --emerald:          #2E7D5B;
+  --cyan:             #5B738B;
+  --text:             #29252D;
+  --text-2:           #4A444F;
+  --text-3:           #77717A;
+  --text-4:           #77717A;
 
-  --color-bg:         #1f2d3a;
-  --color-bg-alt:     #283949;
-  --color-surface:    rgba(24, 26, 39, 0.86);
-  --color-border:     rgba(255, 255, 255, 0.1);
-  --color-text:       #ffffff;
-  --color-text-muted: #94a3b8;
-  --color-primary:    #4a657b;
-  --color-accent:     #5b738b;
+  --color-bg:         #F8F6F1;
+  --color-bg-alt:     #F0ECE5;
+  --color-surface:    #FFFFFF;
+  --color-border:     #E8E3DA;
+  --color-text:       #29252D;
+  --color-text-muted: #77717A;
+  --color-primary:    #8E76B8;
+  --color-accent:     #C6A66B;
 
-  --grad-violet:      linear-gradient(135deg, #5b738b 0%, #4a657b 55%, #2d3b48 100%);
-  --grad-solar:       linear-gradient(135deg, #5b738b 0%, #4a657b 55%, #2d3b48 100%);
-  --grad-hero:        linear-gradient(135deg, #111827 20%, #4a657b 85%);
+  --grad-violet:      linear-gradient(135deg, #B9A6D8 0%, #8E76B8 100%);
+  --grad-solar:       linear-gradient(135deg, #E9E1D5 0%, #C6A66B 100%);
+  --grad-hero:        linear-gradient(135deg, #29252D 20%, #8E76B8 85%);
 
   --nav-height:       76px;
 
   /* Typography */
-  --font-sans:        'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display:     'Playfair Display', Georgia, serif;
+  --font-editorial:   'Cormorant Garamond', Georgia, serif;
+  --font-sans:        'Playfair Display', 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-body:        'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-script:      'Caveat', cursive;
+  --font-script:      'Cormorant Garamond', 'Caveat', Georgia, serif;
   --font-mono:        'JetBrains Mono', monospace;
 
   /* Spacing */
@@ -252,7 +256,7 @@ body {
 }
 
 .section-title span {
-  background: linear-gradient(135deg, #4a657b 0%, #7c93a6 100%);
+  background: linear-gradient(135deg, #8E76B8 0%, #C6A66B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -290,15 +294,18 @@ body {
 }
 
 .btn-primary {
-  background: var(--grad-violet);
-  color: #ffffff;
-  box-shadow: var(--shadow-violet);
+  background: #29252D;
+  color: #F8F6F1;
+  border-color: #29252D;
+  box-shadow: 0 10px 26px -6px rgba(41, 37, 45, 0.28);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px -6px rgba(74, 101, 123, 0.5);
-  color: #ffffff;
+  background: #3B3541;
+  border-color: #C6A66B;
+  box-shadow: 0 14px 32px -6px rgba(142, 118, 184, 0.32);
+  color: #FFFFFF;
 }
 
 .btn-secondary,
@@ -318,9 +325,9 @@ body {
 
 .section--charcoal .btn-secondary,
 .section--charcoal .btn-outline {
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.14);
+  background: #FFFFFF;
+  color: #29252D;
+  border-color: #E8E3DA;
 }
 
 .section--charcoal .btn-secondary:hover,

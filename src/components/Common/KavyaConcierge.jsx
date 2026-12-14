@@ -14,18 +14,49 @@ import './KavyaConcierge.css'
 
 const STORAGE_KEY = 'km_concierge_v1'
 
-const QUICK_PROMPTS = [
-  { label: 'Submit an Inquiry', query: 'I want to submit an inquiry' },
-  { label: 'Explore Projects', query: 'Show featured projects and GitHub repos' },
-  { label: 'Prazeon AI & Experience', query: 'Tell me about experience at Prazeon AI and Pattern LLC' },
-  { label: '9.55 CGPA & Certs', query: 'Education, 9.55 CGPA and certificates' },
-  { label: 'Download CV', query: 'Download CV / Open Resume Studio' },
-]
+const LANG_COPY = {
+  en: {
+    welcome: `Hello! I'm **KAVYA AI** — Kavya Modi's personal assistant. Ask about his **17 projects** (including MY-HISAB, PRMS, AURA, BizBot AI, Inquiro CRM), **Prazeon AI & Pattern LLC experience**, **9.55 CGPA & 6 certificates**, or start an **inquiry**.`,
+    quick: [
+      { label: 'Submit an Inquiry', query: 'I want to submit an inquiry' },
+      { label: 'Explore Projects', query: 'Show featured projects and GitHub repos' },
+      { label: 'Prazeon AI & Experience', query: 'Tell me about experience at Prazeon AI and Pattern LLC' },
+      { label: '9.55 CGPA & Certs', query: 'Education, 9.55 CGPA and certificates' },
+      { label: 'Download CV', query: 'Download CV / Open Resume Studio' },
+    ],
+    placeholder: 'Ask in English, Hindi, or Gujarati...',
+    speechLang: 'en-IN',
+  },
+  hi: {
+    welcome: `नमस्ते! मैं **KAVYA AI** हूँ — काव्या मोदी का पर्सनल असिस्टेंट। आप उनके **17 प्रोजेक्ट्स** (MY-HISAB, PRMS, AURA, BizBot AI, Inquiro CRM), **Prazeon AI और Pattern LLC अनुभव**, **9.55 CGPA और सर्टिफिकेट्स** के बारे में पूछ सकते हैं या **इंक्वायरी** भेज सकते हैं।`,
+    quick: [
+      { label: 'इंक्वायरी भेजें', query: 'I want to submit an inquiry' },
+      { label: 'प्रोजेक्ट्स देखें', query: 'Show featured projects and GitHub repos' },
+      { label: 'अनुभव (Prazeon AI)', query: 'Tell me about experience at Prazeon AI and Pattern LLC' },
+      { label: 'शिक्षा व सर्टिफिकेट्स', query: 'Education, 9.55 CGPA and certificates' },
+      { label: 'CV डाउनलोड करें', query: 'Download CV / Open Resume Studio' },
+    ],
+    placeholder: 'हिन्दी या English में पूछें...',
+    speechLang: 'hi-IN',
+  },
+  gu: {
+    welcome: `નમસ્તે! હું **KAVYA AI** છું — કાવ્ય મોદીનો પર્સનલ આસિસ્ટન્ટ. તમે તેમના **17 પ્રોજેક્ટ્સ** (MY-HISAB, PRMS, AURA, BizBot AI, Inquiro CRM), **Prazeon AI અને Pattern LLC અનુભવ**, **9.55 CGPA અને સર્ટિફિકેટ્સ** વિશે પૂછી શકો છો અથવા **ઇન્ક્વાયરી** મોકલી શકો છો.`,
+    quick: [
+      { label: 'ઇન્ક્વાયરી મોકલો', query: 'I want to submit an inquiry' },
+      { label: 'પ્રોજેક્ટ્સ જુઓ', query: 'Show featured projects and GitHub repos' },
+      { label: 'અનુભવ (Prazeon AI)', query: 'Tell me about experience at Prazeon AI and Pattern LLC' },
+      { label: 'શિક્ષણ અને સર્ટિફિકેટ', query: 'Education, 9.55 CGPA and certificates' },
+      { label: 'CV ડાઉનલોડ કરો', query: 'Download CV / Open Resume Studio' },
+    ],
+    placeholder: 'ગુજરાતી અથવા English માં પૂછો...',
+    speechLang: 'gu-IN',
+  },
+}
 
 const INITIAL_MESSAGE = {
   id: 'welcome',
   sender: 'bot',
-  text: `Hello! I'm **Kavya AI Concierge** — Kavya Modi's automated assistant. I can answer any question about his **15 projects**, **Prazeon AI & Pattern LLC experience**, **9.55 CGPA & certifications**, navigate the site, or **capture & dispatch your inquiry** in seconds.`,
+  text: LANG_COPY.en.welcome,
   actions: [
     { label: 'Start Inquiry', type: 'prompt', value: 'I want to submit an inquiry' },
     { label: 'View Projects', type: 'scroll', value: '#projects' },
@@ -56,6 +87,7 @@ export default function KavyaConcierge() {
   const location = useLocation()
 
   const [isOpen, setIsOpen] = useState(false)
+  const [lang, setLang] = useState('en') // 'en' | 'hi' | 'gu'
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const [voiceEnabled, setVoiceEnabled] = useState(false)
@@ -103,8 +135,13 @@ export default function KavyaConcierge() {
         setIsOpen(false)
       }
     }
+    const onOpenConcierge = () => setIsOpen(true)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('km:open-concierge', onOpenConcierge)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('km:open-concierge', onOpenConcierge)
+    }
   }, [isOpen])
 
   const speakText = useCallback(
@@ -402,7 +439,7 @@ export default function KavyaConcierge() {
     try {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition
       const rec = new SpeechRec()
-      rec.lang = 'en-IN'
+      rec.lang = LANG_COPY[lang]?.speechLang || 'en-IN'
       rec.interimResults = false
       rec.maxAlternatives = 1
       rec.onresult = (event) => {
@@ -480,6 +517,33 @@ export default function KavyaConcierge() {
             </div>
 
             <div className="concierge-header__tools">
+              <div className="concierge-lang-group" role="group" aria-label="Select language">
+                {[
+                  { id: 'en', label: 'EN' },
+                  { id: 'hi', label: 'हिं' },
+                  { id: 'gu', label: 'ગુજ' },
+                ].map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    className={`concierge-lang-btn ${lang === l.id ? 'concierge-lang-btn--active' : ''}`}
+                    onClick={() => {
+                      setLang(l.id)
+                      setMessages((prev) => [
+                        ...prev,
+                        {
+                          id: `lang-${Date.now()}`,
+                          sender: 'bot',
+                          text: LANG_COPY[l.id].welcome,
+                          timestamp: new Date().toISOString(),
+                        },
+                      ])
+                    }}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 className={`concierge-tool-btn ${voiceEnabled ? 'concierge-tool-btn--active' : ''}`}
@@ -619,7 +683,7 @@ export default function KavyaConcierge() {
 
           {/* Quick Prompt Bar */}
           <div className="concierge-quick-bar">
-            {QUICK_PROMPTS.map((qp) => (
+            {LANG_COPY[lang].quick.map((qp) => (
               <button
                 key={qp.label}
                 type="button"
@@ -659,7 +723,7 @@ export default function KavyaConcierge() {
               placeholder={
                 inquiryDraft
                   ? `Enter ${inquiryDraft.step} (or "cancel")...`
-                  : 'Ask about projects, Prazeon AI, CV, or inquire...'
+                  : LANG_COPY[lang].placeholder
               }
               aria-label="Message Kavya AI Concierge"
             />

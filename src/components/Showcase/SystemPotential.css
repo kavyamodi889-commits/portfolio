@@ -30,7 +30,7 @@
   right: 0;
   bottom: 12px;
   border-radius: 28px;
-  background: linear-gradient(145deg, #e6dec8 0%, #ddd6fe 100%);
+  background: linear-gradient(145deg, #E9E1D5 0%, #ddd6fe 100%);
   z-index: 0;
 }
 
@@ -38,10 +38,10 @@
   position: relative;
   z-index: 1;
   background: var(--charcoal);
-  color: #ffffff;
+  color: #29252D;
   border-radius: 24px;
   padding: clamp(24px, 4vw, 36px);
-  box-shadow: 0 24px 52px rgba(15, 16, 23, 0.18);
+  box-shadow: 0 24px 52px rgba(41, 37, 45, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -63,7 +63,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7c93a6;
+  background: #77717A;
 }
 
 .about-visual__headline {
@@ -71,13 +71,13 @@
   font-size: clamp(1.25rem, 2.2vw, 1.65rem);
   font-weight: 800;
   line-height: 1.25;
-  color: #ffffff;
+  color: #29252D;
   margin-bottom: 12px;
 }
 
 .about-visual__copy {
   font-size: 0.92rem;
-  color: #94a3b8;
+  color: #77717A;
   line-height: 1.65;
   margin-bottom: 22px;
 }
@@ -107,7 +107,7 @@
 
 .about-fact-pill strong {
   font-size: 12.5px;
-  color: #ffffff;
+  color: #29252D;
   font-weight: 700;
 }
 
@@ -306,7 +306,7 @@
 
 .bento-terminal-card {
   background: var(--charcoal);
-  color: #e2e8f0;
+  color: #4A444F;
   border-radius: 22px;
   padding: 20px 22px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -339,7 +339,7 @@
 
 .bento-terminal__title {
   font-size: 11px;
-  color: #94a3b8;
+  color: #77717A;
   margin-right: auto;
 }
 
@@ -365,7 +365,7 @@
 }
 
 .bento-term-prefix {
-  color: #7c93a6;
+  color: #77717A;
   flex-shrink: 0;
 }
 
@@ -373,12 +373,12 @@
   display: inline-block;
   width: 7px;
   height: 14px;
-  background: #7c93a6;
+  background: #77717A;
   vertical-align: middle;
 }
 
 .bento-focus-card {
-  background: linear-gradient(145deg, #e6dec8 0%, #ffffff 100%);
+  background: linear-gradient(145deg, #E9E1D5 0%, #ffffff 100%);
   border: 1px solid rgba(74, 101, 123, 0.22);
   border-radius: 22px;
   padding: 24px;

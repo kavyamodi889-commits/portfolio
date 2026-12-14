@@ -38,7 +38,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #c4a469;
+  color: #C6A66B;
   margin-bottom: 16px;
   text-transform: uppercase;
 }
@@ -47,8 +47,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a657b;
-  box-shadow: 0 0 8px #4a657b;
+  background: #8E76B8;
+  box-shadow: 0 0 8px #8E76B8;
   animation: liveDot 1.6s ease-in-out infinite;
 }
 
@@ -84,14 +84,14 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 22px;
   padding: 34px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(41, 37, 45, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact__card:hover {
   border-color: rgba(124, 147, 166, 0.28);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(74, 101, 123, 0.08);
+  box-shadow: 0 25px 60px rgba(41, 37, 45, 0.12), 0 0 35px rgba(74, 101, 123, 0.08);
 }
 
 /* Cyber Corner Brackets */
@@ -168,7 +168,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #c4a469;
+  color: #C6A66B;
   text-transform: uppercase;
 }
 
@@ -176,7 +176,7 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 17px;
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.01em;
 }
 
@@ -223,7 +223,7 @@
 
 .telemetry-metric__sub {
   font-size: 11px;
-  color: #94a3b8;
+  color: #77717A;
   line-height: 1.35;
 }
 
@@ -235,11 +235,11 @@
 .contact__card-text {
   font-size: 13.5px;
   line-height: 1.7;
-  color: #cbd5e1;
+  color: #77717A;
   margin-bottom: 18px;
 }
 .contact__card-text strong {
-  color: #ffffff;
+  color: #29252D;
 }
 
 /* Scope Pills */
@@ -254,7 +254,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #77717A;
   padding: 4px 11px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.04);
@@ -265,7 +265,7 @@
 .telemetry-pill:hover {
   background: rgba(74, 101, 123, 0.12);
   border-color: rgba(74, 101, 123, 0.4);
-  color: #ffffff;
+  color: #29252D;
 }
 
 /* ── Verified Contact Channels List (FIXED & LUXURY) ── */
@@ -283,7 +283,7 @@
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #c4a469;
+  color: #C6A66B;
   text-transform: uppercase;
 }
 
@@ -341,7 +341,7 @@
   border-radius: 10px;
   background: rgba(74, 101, 123, 0.12);
   border: 1px solid rgba(74, 101, 123, 0.25);
-  color: #c4a469;
+  color: #C6A66B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -351,7 +351,7 @@
 
 .contact__link-item:hover .contact__link-icon {
   background: var(--grad-solar);
-  color: #ffffff;
+  color: #29252D;
   box-shadow: 0 0 16px rgba(74, 101, 123, 0.6);
   transform: scale(1.05);
 }
@@ -368,14 +368,14 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.01em;
 }
 
 .contact__link-url {
   font-family: var(--font-mono, monospace);
   font-size: 11px;
-  color: #94a3b8;
+  color: #77717A;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -393,7 +393,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  color: #77717A;
   font-family: var(--font-mono, monospace);
   font-size: 10.5px;
   font-weight: 600;
@@ -407,7 +407,7 @@
 .contact__copy-btn:hover {
   background: rgba(74, 101, 123, 0.2);
   border-color: rgba(74, 101, 123, 0.45);
-  color: #ffffff;
+  color: #29252D;
 }
 
 .contact__copy-btn--copied {
@@ -426,7 +426,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: #77717A;
   text-decoration: none;
   font-size: 14px;
   transition: all 0.2s ease;
@@ -435,7 +435,7 @@
 .contact__external-link:hover {
   background: rgba(74, 101, 123, 0.15);
   border-color: rgba(74, 101, 123, 0.4);
-  color: #c4a469;
+  color: #C6A66B;
   transform: translateY(-1px);
 }
 
@@ -454,7 +454,7 @@
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(74, 101, 123, 0.15) 0%, rgba(234, 88, 12, 0.05) 100%);
   border: 1px solid rgba(124, 147, 166, 0.35);
-  color: #ffffff;
+  color: #29252D;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 13.5px;
   font-weight: 700;
@@ -472,7 +472,7 @@
 .contact__resume-badge {
   font-family: var(--font-mono, monospace);
   font-size: 10px;
-  color: #c4a469;
+  color: #C6A66B;
   background: rgba(0, 0, 0, 0.35);
   padding: 2px 7px;
   border-radius: 99px;
@@ -496,7 +496,7 @@
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #c4a469;
+  color: #C6A66B;
   background: rgba(74, 101, 123, 0.12);
   border: 1px solid rgba(74, 101, 123, 0.3);
   padding: 3px 9px;
@@ -508,8 +508,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4a657b;
-  box-shadow: 0 0 8px #4a657b;
+  background: #8E76B8;
+  box-shadow: 0 0 8px #8E76B8;
   animation: liveDot 1.6s ease-in-out infinite;
 }
 
@@ -517,14 +517,14 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 1.45rem;
   font-weight: 900;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.02em;
   margin-bottom: 6px;
 }
 
 .contact__form-sub {
   font-size: 0.92rem;
-  color: #94a3b8;
+  color: #77717A;
   line-height: 1.55;
 }
 
@@ -550,13 +550,13 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 12px;
   font-weight: 700;
-  color: #cbd5e1;
+  color: #77717A;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .contact__required {
-  color: #4a657b;
+  color: #8E76B8;
   font-weight: 800;
 }
 
@@ -574,7 +574,7 @@
   background: rgba(18, 22, 34, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  color: #ffffff;
+  color: #29252D;
   font-family: inherit;
   font-size: 14px;
   outline: none;
@@ -591,7 +591,7 @@
 .contact__textarea:focus,
 .contact__select:focus {
   background: rgba(22, 27, 42, 0.95);
-  border-color: #7c93a6;
+  border-color: #77717A;
   box-shadow: 0 0 0 3px rgba(74, 101, 123, 0.2), 0 0 20px rgba(74, 101, 123, 0.12);
 }
 
@@ -616,8 +616,8 @@
   padding-right: 38px;
 }
 .contact__select option {
-  background: #0d101a;
-  color: #ffffff;
+  background: #FAF8F4;
+  color: #29252D;
   padding: 10px;
 }
 
@@ -633,7 +633,7 @@
   gap: 10px;
   padding: 14px 28px;
   background: var(--grad-solar);
-  color: #ffffff;
+  color: #29252D;
   border: none;
   border-radius: 12px;
   font-family: var(--font-sans, system-ui, sans-serif);
@@ -685,12 +685,12 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 1.4rem;
   font-weight: 900;
-  color: #ffffff;
+  color: #29252D;
 }
 
 .contact__success-text {
   font-size: 0.95rem;
-  color: #cbd5e1;
+  color: #77717A;
   line-height: 1.6;
   max-width: 420px;
 }
@@ -720,7 +720,7 @@
 }
 
 .contact__summary-val {
-  color: #c4a469;
+  color: #C6A66B;
   font-family: var(--font-mono, monospace);
   font-weight: 700;
 }
@@ -755,16 +755,16 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .contact__footer-name {
-  color: #ffffff;
+  color: #29252D;
   font-weight: 700;
 }
 
 .contact__footer-dot {
-  color: #4a657b;
+  color: #8E76B8;
 }
 
 .contact__footer-role {
@@ -782,13 +782,13 @@
 .contact__footer-links a {
   font-size: 12.5px;
   font-weight: 600;
-  color: #94a3b8;
+  color: #77717A;
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .contact__footer-links a:hover {
-  color: #7c93a6;
+  color: #77717A;
 }
 
 .contact__footer-copy {

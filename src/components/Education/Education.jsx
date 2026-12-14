@@ -208,6 +208,8 @@ export default function Education() {
   const [touchEnd, setTouchEnd] = useState(0)
   const [activeStep, setActiveStep] = useState(0)
   const [certFilter, setCertFilter] = useState('All')
+  const [certSearch, setCertSearch] = useState('')
+  const [certView, setCertView] = useState('grid') // 'grid' | 'timeline'
   const [selectedCert, setSelectedCert] = useState(null)
   const containerRef = useRef(null)
 
@@ -693,10 +695,23 @@ export default function Education() {
           ]
 
           const filterTabs = ['All', 'Honors', 'Programming', 'AI & Security', 'Experience & Training']
-          const filteredCreds =
-            certFilter === 'All'
-              ? allCredentials
-              : allCredentials.filter((item) => item.filterGroup === certFilter)
+          const q = certSearch.trim().toLowerCase()
+          const filteredCreds = allCredentials.filter((item) => {
+            const matchesTab = certFilter === 'All' || item.filterGroup === certFilter
+            const matchesSearch =
+              !q ||
+              item.title.toLowerCase().includes(q) ||
+              item.issuer.toLowerCase().includes(q) ||
+              item.category.toLowerCase().includes(q) ||
+              String(item.date).toLowerCase().includes(q)
+            return matchesTab && matchesSearch
+          })
+
+          const chronologicalCreds = [...filteredCreds].sort((a, b) => {
+            const yrA = parseInt(String(a.date).match(/\d{4}/)?.[0] || '2024', 10)
+            const yrB = parseInt(String(b.date).match(/\d{4}/)?.[0] || '2024', 10)
+            return yrB - yrA
+          })
 
           const handleSpotlight = (e) => {
             const rect = e.currentTarget.getBoundingClientRect()
@@ -711,80 +726,139 @@ export default function Education() {
                   <span className="section-label">Verified Qualifications</span>
                   <h3 className="cert-section__title">Certificates &amp; Achievements</h3>
                   <p className="cert-section__sub">
-                    Click any credential to inspect verified details across academic honors, AI, cybersecurity, Python, and industrial training.
+                    Search, filter, or switch to chronological timeline to inspect verified academic honors, AI, cybersecurity, Python, and training credentials.
                   </p>
                 </div>
 
-                <div className="cert-filters" role="tablist" aria-label="Filter credentials by category">
-                  {filterTabs.map((tab) => {
-                    const count =
-                      tab === 'All'
-                        ? allCredentials.length
-                        : allCredentials.filter((i) => i.filterGroup === tab).length
-                    return (
-                      <button
-                        key={tab}
-                        type="button"
-                        role="tab"
-                        aria-selected={certFilter === tab}
-                        className={`cert-filter-pill ${certFilter === tab ? 'cert-filter-pill--active' : ''}`}
-                        onClick={() => setCertFilter(tab)}
-                      >
-                        <span>{tab}</span>
-                        <span className="cert-filter-count font-mono">{count}</span>
-                      </button>
-                    )
-                  })}
+                <div className="cert-controls">
+                  <div className="cert-search-wrap">
+                    <span className="cert-search-icon" aria-hidden="true">⌕</span>
+                    <input
+                      type="search"
+                      className="cert-search-input"
+                      value={certSearch}
+                      onChange={(e) => setCertSearch(e.target.value)}
+                      placeholder="Search certificates, issuers..."
+                      aria-label="Search certificates and achievements"
+                    />
+                  </div>
+                  <div className="cert-view-toggle" role="group" aria-label="Credential view mode">
+                    <button
+                      type="button"
+                      className={`cert-view-btn ${certView === 'grid' ? 'cert-view-btn--active' : ''}`}
+                      onClick={() => setCertView('grid')}
+                    >
+                      Gallery
+                    </button>
+                    <button
+                      type="button"
+                      className={`cert-view-btn ${certView === 'timeline' ? 'cert-view-btn--active' : ''}`}
+                      onClick={() => setCertView('timeline')}
+                    >
+                      Timeline
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <div className="cert__grid">
-                {filteredCreds.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`cert-card ${item.kind === 'honor' ? 'cert-card--achieve' : ''}`}
-                    onMouseMove={handleSpotlight}
-                    onClick={() => setSelectedCert(item)}
-                  >
-                    <div className="cert-card__spotlight" aria-hidden="true" />
-                    <div className="cert-card__top">
-                      <div className="cert-card__seal" aria-hidden="true">
-                        {item.kind === 'honor' ? (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                            <path d="M4 22h16" />
-                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                          </svg>
-                        ) : (
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="8" r="6" />
-                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="cert-card__verified font-mono">
-                        <span className="cert-card__dot" />
-                        {item.badge} · {item.date}
-                      </span>
-                    </div>
-
-                    <div className="cert-card__content">
-                      <span className="cert-card__category">{item.category}</span>
-                      <h4 className="cert-card__title">{item.title}</h4>
-                      <p className="cert-card__issuer">{item.issuer}</p>
-                    </div>
-
-                    <div className="cert-card__foot font-mono">
-                      <span>Inspect Credential</span>
-                      <span aria-hidden="true">↗</span>
-                    </div>
-                  </button>
-                ))}
+              <div className="cert-filters" role="tablist" aria-label="Filter credentials by category" style={{ marginBottom: '20px' }}>
+                {filterTabs.map((tab) => {
+                  const count =
+                    tab === 'All'
+                      ? allCredentials.length
+                      : allCredentials.filter((i) => i.filterGroup === tab).length
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={certFilter === tab}
+                      className={`cert-filter-pill ${certFilter === tab ? 'cert-filter-pill--active' : ''}`}
+                      onClick={() => setCertFilter(tab)}
+                    >
+                      <span>{tab}</span>
+                      <span className="cert-filter-count font-mono">{count}</span>
+                    </button>
+                  )
+                })}
               </div>
+
+              {filteredCreds.length === 0 ? (
+                <div className="cert-empty">
+                  No credentials matched “{certSearch}”.{' '}
+                  <button type="button" className="cert-empty-reset" onClick={() => { setCertSearch(''); setCertFilter('All') }}>
+                    Reset filters
+                  </button>
+                </div>
+              ) : certView === 'timeline' ? (
+                <div className="cert-timeline">
+                  {chronologicalCreds.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="cert-timeline-item"
+                      onClick={() => setSelectedCert(item)}
+                    >
+                      <span className="cert-timeline-date font-mono">{item.date}</span>
+                      <div className="cert-timeline-dot" aria-hidden="true" />
+                      <div className="cert-timeline-body">
+                        <span className="cert-card__category">{item.category}</span>
+                        <h4 className="cert-card__title">{item.title}</h4>
+                        <p className="cert-card__issuer">{item.issuer}</p>
+                      </div>
+                      <span className="cert-timeline-arrow font-mono">Inspect ↗</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="cert__grid">
+                  {filteredCreds.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`cert-card ${item.kind === 'honor' ? 'cert-card--achieve' : ''}`}
+                      onMouseMove={handleSpotlight}
+                      onClick={() => setSelectedCert(item)}
+                    >
+                      <div className="cert-card__spotlight" aria-hidden="true" />
+                      <div className="cert-card__top">
+                        <div className="cert-card__seal" aria-hidden="true">
+                          {item.kind === 'honor' ? (
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                              <path d="M4 22h16" />
+                              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                            </svg>
+                          ) : (
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                              <circle cx="12" cy="8" r="6" />
+                              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                            </svg>
+                          )}
+                        </div>
+                        <span className="cert-card__verified font-mono">
+                          <span className="cert-card__dot" />
+                          {item.badge} · {item.date}
+                        </span>
+                      </div>
+
+                      <div className="cert-card__content">
+                        <span className="cert-card__category">{item.category}</span>
+                        <h4 className="cert-card__title">{item.title}</h4>
+                        <p className="cert-card__issuer">{item.issuer}</p>
+                      </div>
+
+                      <div className="cert-card__foot font-mono">
+                        <span>Inspect Credential</span>
+                        <span aria-hidden="true">↗</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {selectedCert && (
                 <div

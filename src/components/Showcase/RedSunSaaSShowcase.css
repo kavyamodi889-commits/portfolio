@@ -141,7 +141,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  color: #ffffff;
+  color: #29252D;
   margin-bottom: 16px;
 }
 
@@ -155,7 +155,7 @@
 .saas-showcase__subtitle {
   font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.65;
-  color: #94a3b8;
+  color: #77717A;
   max-width: 640px;
   margin-bottom: 26px;
 }
@@ -175,7 +175,7 @@
   padding: 12px 24px;
   border-radius: 12px;
   background: linear-gradient(135deg, #ff5722 0%, #ff3d00 100%);
-  color: #ffffff;
+  color: #29252D;
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
@@ -205,7 +205,7 @@
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+  color: #4A444F;
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
@@ -215,7 +215,7 @@
 .saas-showcase__btn-secondary:hover {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  color: #29252D;
 }
 
 /* ── 3D PERSPECTIVE SCROLL CONTAINER WITH FENCING EFFECT ── */
@@ -236,7 +236,7 @@
   padding: 2px;
   background: rgba(255, 255, 255, 0.05);
   box-shadow: 
-    0 30px 100px rgba(0, 0, 0, 0.9),
+    0 30px 100px rgba(41, 37, 45, 0.12),
     0 0 50px rgba(255, 87, 34, 0.15);
   transform-style: preserve-3d;
   will-change: transform;
@@ -340,7 +340,7 @@
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #ffffff;
+  color: #29252D;
 }
 
 .saas-dash-nav__tabs {
@@ -361,7 +361,7 @@
   border-radius: 8px;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #77717A;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 12.5px;
   font-weight: 600;
@@ -370,7 +370,7 @@
 }
 
 .saas-dash-tab:hover {
-  color: #ffffff;
+  color: #29252D;
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -399,7 +399,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 11px;
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   box-shadow: 0 0 14px rgba(255, 87, 34, 0.5);
   border: 2px solid rgba(255, 87, 34, 0.6);
   overflow: hidden;
@@ -434,7 +434,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: #77717A;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
@@ -444,7 +444,7 @@
 .saas-dash-nav__invite-btn:hover {
   background: rgba(255, 87, 34, 0.18);
   border-color: rgba(255, 87, 34, 0.4);
-  color: #ffffff;
+  color: #29252D;
 }
 
 /* Dashboard Inner Body */
@@ -463,7 +463,7 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 18px;
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   margin: 0 0 4px;
 }
 
@@ -520,7 +520,7 @@
   background: rgba(255, 87, 34, 0.06);
   border-color: rgba(255, 87, 34, 0.3);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 25px rgba(41, 37, 45, 0.12);
 }
 
 .saas-metric-header {
@@ -535,7 +535,7 @@
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: #77717A;
   text-transform: uppercase;
 }
 
@@ -556,14 +556,14 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 24px;
   font-weight: 800;
-  color: #ffffff;
+  color: #29252D;
   letter-spacing: -0.02em;
   margin-bottom: 6px;
 }
 
 .saas-metric-unit {
   font-size: 16px;
-  color: #94a3b8;
+  color: #77717A;
   font-weight: 600;
   margin-left: 2px;
 }
@@ -602,7 +602,7 @@
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 14.5px;
   font-weight: 700;
-  color: #ffffff;
+  color: #29252D;
   margin: 0 0 3px;
 }
 
@@ -653,7 +653,7 @@
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
+  color: #29252D;
 }
 
 .saas-importer-desc {
@@ -667,7 +667,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: #77717A;
   font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 11px;
   font-weight: 600;
@@ -678,7 +678,7 @@
 .saas-importer-btn:hover {
   background: rgba(255, 87, 34, 0.2);
   border-color: rgba(255, 87, 34, 0.45);
-  color: #ffffff;
+  color: #29252D;
 }
 
 .saas-importer-btn--success {
@@ -703,7 +703,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
+  color: #77717A;
   font-size: 11px;
   cursor: pointer;
 }
@@ -726,7 +726,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: #77717A;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -746,7 +746,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
   padding: 4px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 25px rgba(41, 37, 45, 0.12);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -758,7 +758,7 @@
   border-radius: 6px;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #77717A;
   font-size: 11px;
   text-align: left;
   cursor: pointer;
@@ -833,7 +833,7 @@
   transform: translateX(-50%);
   background: rgba(12, 14, 22, 0.95);
   border: 1px solid rgba(255, 87, 34, 0.4);
-  color: #ffffff;
+  color: #29252D;
   font-family: var(--font-mono, monospace);
   font-size: 10px;
   padding: 3px 6px;
@@ -865,7 +865,7 @@
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: #94a3b8;
+  color: #77717A;
 }
 
 .saas-legend-dot {
@@ -917,7 +917,7 @@
 }
 
 .saas-trust-logo:hover {
-  color: #ffffff;
+  color: #29252D;
   transform: translateY(-2px);
 }
 

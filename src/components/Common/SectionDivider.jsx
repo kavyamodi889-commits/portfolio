@@ -4,10 +4,11 @@
  */
 export default function SectionDivider({ from = 'ivory', to = 'charcoal' }) {
   const bgMap = {
-    ivory: 'var(--ivory, #f5f2ec)',
-    'ivory-alt': 'var(--ivory-alt, #efeae1)',
-    charcoal: 'var(--charcoal, #1f2d3a)',
-    'charcoal-2': 'var(--charcoal-2, #283949)',
+    ivory: 'var(--ivory, #F8F6F1)',
+    'ivory-alt': 'var(--ivory-alt, #F0ECE5)',
+    beige: 'var(--ivory-alt, #F0ECE5)',
+    charcoal: 'var(--ivory-alt, #F0ECE5)',
+    'charcoal-2': 'var(--champagne, #E9E1D5)',
   }
 
   const topColor = bgMap[from] || bgMap.ivory
